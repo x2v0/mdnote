@@ -87,98 +87,12 @@ signs:
 sboms:
   - artifacts: archive
 
-homebrew_casks:
-  - name: mdnote
-    skip_upload: true
-    homepage: https://github.com/LarsArtmann/mdnote
-    description: "Blazing-fast markdown site generator with live reload"
-    license: LicenseRef-Proprietary
-    repository:
-      owner: LarsArtmann
-      name: homebrew-tap
-    directory: Casks
-    commit_author:
-      name: goreleaserbot
-      email: goreleaser@x2v0.com
-    binaries:
-      - mdnote
-    caveats: |
-      Verify the installation by running:
-        mdnote --version
-
-nfpms:
-  - id: default
-    package_name: mdnote
-    file_name_template: "{{ .ConventionalFileName }}"
-    homepage: https://github.com/LarsArtmann/mdnote
-    description: "Blazing-fast markdown site generator with live reload"
-    license: LicenseRef-Proprietary
-    maintainer: "Lars Artmann <lars@x2v0.com>"
-    formats:
-      - deb
-      - rpm
-      - apk
-    contents:
-      - src: LICENSE
-        dst: /usr/share/doc/mdnote/LICENSE
-      - src: README.md
-        dst: /usr/share/doc/mdnote/README.md
-    deb:
-      fields:
-        Bugs: https://github.com/LarsArtmann/mdnote/issues
-nix:
-  - name: mdnote
-    skip_upload: auto
-    repository:
-      owner: LarsArtmann
-      name: nur-packages
-    homepage: https://github.com/LarsArtmann/mdnote
-    description: "Blazing-fast markdown site generator with live reload"
-    license: unfree
-    formatter: nixfmt
-    path: pkgs/mdnote/default.nix
-    install: |
-      mkdir -p $out/bin
-      cp -vr ./{binary} $out/bin/mdnote
-
-scoops:
-  - name: mdnote
-    skip_upload: true
-    repository:
-      owner: LarsArtmann
-      name: homebrew-tap
-    directory: Scoop
-    commit_author:
-      name: goreleaserbot
-      email: goreleaser@x2v0.com
-    homepage: "https://github.com/LarsArtmann/mdnote"
-    description: "Blazing-fast markdown site generator with live reload"
-    license: LicenseRef-Proprietary
-
 release:
   github:
-    owner: LarsArtmann
+    owner: x2v0
     name: mdnote
   draft: false
   prerelease: auto
   name_template: "mdnote v{{.Version}}"
   footer: |
-    ## Installation
-
-    **Homebrew (cask):**
-    ```bash
-    brew tap LarsArtmann/tap
-    brew install --cask mdnote
-    ```
-
-    **Nix:**
-    ```bash
-    nix run github:LarsArtmann/nur-packages#mdnote
-    ```
-
-    **Docker:**
-    ```bash
-    docker pull ghcr.io/x2v0/mdnote:{{.Version}}
-    ```
-
     Download the appropriate binary for your platform from the assets below.
