@@ -274,7 +274,7 @@ linters:
         text: calculated cyclomatic complexity for function walkEntry is 12
         linters:
           - cyclop
-      - path: cmd/dynamic-markdown-site/main.go
+      - path: cmd/mdnote/main.go
         text: calculated cyclomatic complexity for function run is 12
         linters:
           - cyclop

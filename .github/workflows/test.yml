@@ -68,7 +68,7 @@ jobs:
               continue
             fi
             case "$pkg" in
-              *templates|*internal/test|*internal/version|*cmd/dynamic-markdown-site|*internal/container)
+              *templates|*internal/test|*internal/version|*cmd/mdnote|*internal/container)
                 # internal/container is wired through subprocess tests (config.Load
                 # owns flag.Parse), so per-package coverage metrics cannot observe
                 # its execution; the lifecycle itself is covered in subprocess.
@@ -100,7 +100,7 @@ jobs:
         run: |
           set -euo pipefail
 
-          go build -o /tmp/dms ./cmd/dynamic-markdown-site
+          go build -o /tmp/dms ./cmd/mdnote
 
           root="$(mktemp -d)"
           port=$(python3 -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1",0)); print(s.getsockname()[1]); s.close()')

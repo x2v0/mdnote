@@ -12,7 +12,7 @@ before:
 
 builds:
   - id: dynamic-markdown-site
-    main: ./cmd/dynamic-markdown-site
+    main: ./cmd/mdnote
     binary: dynamic-markdown-site
     env:
       - CGO_ENABLED=0
