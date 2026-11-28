@@ -1,4 +1,4 @@
-# Dynamic Markdown Site
+7# Dynamic Markdown Site
 
 <!-- Last updated: 2026-11-27 -->
 
@@ -24,7 +24,7 @@ Point it at a folder of `.md` files (or an S3/GCS bucket) and get a fully functi
 - **Type-safe templates** — [Templ](https://templ.guide/) for compile-time HTML safety
 - **Caching** — [Otter](https://github.com/maypok86/otter) auto-tuning cache for HTML responses
 - **Security-first** — path traversal prevention at the type level, rate limiting, security headers, distroless container
-- **Docker-ready** — distroless runtime, non-root user, multi-arch (amd64 + arm64), built-in healthcheck
+- 
 - **Graceful shutdown** — SIGINT/SIGTERM handling with 30s drain timeout
 
 ## Quick Start
@@ -53,26 +53,12 @@ mdnote -storage-url gs://my-bucket/docs
 
 ### Pre-built Binary
 
-Download the latest release from [GitHub Releases](https://github.com/LarsArtmann/mdnote/releases).
-
-### Docker
-
-```bash
-docker run -p 8080:8080 -v ./content:/content ghcr.io/x2v0/mdnote:latest
-```
-
 ### Build from Source
 
 ```bash
 # Requires Go 1.26+ and the Templ CLI
 go install github.com/a-h/templ/cmd/templ@latest
 go build -o mdnote ./cmd/mdnote
-```
-
-### Nix
-
-```bash
-NIXPKGS_ALLOW_UNFREE=1 nix run github:LarsArtmann/mdnote --impure
 ```
 
 ## Usage
