@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/larsartmann/dynamic-markdown-site/internal/domain"
+	"github.com/x2v0/mdnote/internal/domain"
 )
 
 // NewTestDir creates a new directory node for testing.

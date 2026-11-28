@@ -1,5 +1,5 @@
 blank_issues_enabled: false
 contact_links:
   - name: Question or discussion
-    url: https://github.com/LarsArtmann/dynamic-markdown-site/discussions
+    url: https://github.com/LarsArtmann/mdnote/discussions
     about: Ask usage questions or propose ideas before filing a feature request.

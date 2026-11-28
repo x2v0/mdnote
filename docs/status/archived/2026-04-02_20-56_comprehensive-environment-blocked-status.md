@@ -2,7 +2,7 @@
 
 **Date:** 2026-04-02 20:56
 **Branch:** master @ `0192273` (ahead of origin/master by 2 commits)
-**Project:** dynamic-markdown-site
+**Project:** mdnote
 **Go:** 1.26.1 darwin/arm64 | **Files:** 60 Go (21 test) | **Lines:** 13,615
 
 ---

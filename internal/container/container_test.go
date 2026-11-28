@@ -11,12 +11,12 @@ import (
 	"time"
 
 	"github.com/cockroachdb/errors"
-	"github.com/larsartmann/dynamic-markdown-site/internal/cache"
-	"github.com/larsartmann/dynamic-markdown-site/internal/config"
-	"github.com/larsartmann/dynamic-markdown-site/internal/content"
-	"github.com/larsartmann/dynamic-markdown-site/internal/domain"
-	"github.com/larsartmann/dynamic-markdown-site/internal/renderer"
-	"github.com/larsartmann/dynamic-markdown-site/internal/server"
+	"github.com/x2v0/mdnote/internal/cache"
+	"github.com/x2v0/mdnote/internal/config"
+	"github.com/x2v0/mdnote/internal/content"
+	"github.com/x2v0/mdnote/internal/domain"
+	"github.com/x2v0/mdnote/internal/renderer"
+	"github.com/x2v0/mdnote/internal/server"
 	"github.com/larsartmann/go-health"
 	"github.com/samber/do/v2"
 )

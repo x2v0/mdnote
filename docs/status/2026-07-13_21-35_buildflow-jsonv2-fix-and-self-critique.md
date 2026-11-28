@@ -28,7 +28,7 @@ The `encoding/json/v2` package requires `GOEXPERIMENT=jsonv2` (build tag `//go:b
 | ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
 | `internal/server/helpers.go`    | `go-auto-upgrade` migrated `encoding/json` -> `encoding/json/v2`, changed `json.NewEncoder(w).Encode(v)` to `json.MarshalWrite(w, v)`    | Reverted to `encoding/json` with original `json.NewEncoder(w).Encode(v)` pattern       |
 | `internal/server/livereload.go` | `go-auto-upgrade` migrated `encoding/json` -> `encoding/json/v2`                                                                         | Reverted to `encoding/json` (back to committed HEAD state)                             |
-| `go.mod` dependency             | `go-auto-upgrade` bumped `go-error-family` v0.6.1 -> v0.7.0, and v0.7.0 uses `encoding/json/v2` in `error.go`, `http.go`, and test files | Downgraded back to `v0.6.1` via `go get github.com/larsartmann/go-error-family@v0.6.1` |
+| `go.mod` dependency             | `go-auto-upgrade` bumped `go-error-family` v0.6.1 -> v0.7.0, and v0.7.0 uses `encoding/json/v2` in `error.go`, `http.go`, and test files | Downgraded back to `v0.6.1` via `go get github.com/x2v0/go-error-family@v0.6.1` |
 
 ### 2. Found and fixed a hidden test failure (pre-existing)
 

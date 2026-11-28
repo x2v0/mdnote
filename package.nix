@@ -6,7 +6,7 @@
 }:
 
 let
-  pname = "dynamic-markdown-site";
+  pname = "mdnote";
   version = "0.0.0";
 in
 (buildGoModule.override { go = go_1_27; }) {
@@ -44,14 +44,14 @@ in
   ldflags = [
     "-s"
     "-w"
-    "-X github.com/larsartmann/dynamic-markdown-site/internal/version.Version=${version}"
-    "-X github.com/larsartmann/dynamic-markdown-site/internal/version.Commit=unknown"
-    "-X github.com/larsartmann/dynamic-markdown-site/internal/version.BuildDate=unknown"
+    "-X github.com/x2v0/mdnote/internal/version.Version=${version}"
+    "-X github.com/x2v0/mdnote/internal/version.Commit=unknown"
+    "-X github.com/x2v0/mdnote/internal/version.BuildDate=unknown"
   ];
 
   meta = with lib; {
     description = "Blazing-fast markdown site generator with live reload";
-    homepage = "https://github.com/LarsArtmann/dynamic-markdown-site";
+    homepage = "https://github.com/LarsArtmann/mdnote";
     license = licenses.unfree;
     mainProgram = pname;
   };

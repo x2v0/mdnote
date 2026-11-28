@@ -4,7 +4,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/larsartmann/dynamic-markdown-site/internal/domain"
+	"github.com/x2v0/mdnote/internal/domain"
 )
 
 // minScoreThreshold is the minimum score for a suggestion to be considered relevant.

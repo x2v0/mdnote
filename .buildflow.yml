@@ -1,5 +1,5 @@
 # BuildFlow Configuration
-# See: https://github.com/larsartmann/buildflow
+# See: https://github.com/x2v0/buildflow
 # Test files are intentionally larger for comprehensive testing.
 max_file_size: 600
 

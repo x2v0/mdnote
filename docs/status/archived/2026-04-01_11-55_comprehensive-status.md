@@ -9,7 +9,7 @@
 
 ## Executive Summary
 
-The `dynamic-markdown-site` project is in **good working shape**. All recent commits are pushed to origin. Linter reports 0 issues. Tests pass. CI pipeline (build + lint + security-scan) has been fixed across multiple sessions. The codebase is ~4,600 LOC (production) + ~6,700 LOC (tests) across 37 Go source files.
+The `mdnote` project is in **good working shape**. All recent commits are pushed to origin. Linter reports 0 issues. Tests pass. CI pipeline (build + lint + security-scan) has been fixed across multiple sessions. The codebase is ~4,600 LOC (production) + ~6,700 LOC (tests) across 37 Go source files.
 
 **Critical local issue resolved this session:** Disk was at 775MB/229GB → cleaned 6.6GB of stale Go build caches → now 6.9GB free.
 

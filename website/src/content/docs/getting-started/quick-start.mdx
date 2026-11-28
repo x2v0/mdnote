@@ -7,7 +7,7 @@ description: Get a markdown website running in under a minute.
 
 ```bash
 # Development mode: live reload, no caching, file watching
-dynamic-markdown-site -dev -root ./docs
+mdnote -dev -root ./docs
 ```
 
 Any `.md` file in `./docs` is now a page on your site. Edit a file, save, and the browser auto-reloads.
@@ -15,7 +15,7 @@ Any `.md` file in `./docs` is now a page on your site. Edit a file, save, and th
 ## Serve from S3
 
 ```bash
-dynamic-markdown-site -storage-url s3://my-bucket/docs
+mdnote -storage-url s3://my-bucket/docs
 ```
 
 The server reads directly from S3. No sync step, no local files.
@@ -23,7 +23,7 @@ The server reads directly from S3. No sync step, no local files.
 ## Serve from Google Cloud Storage
 
 ```bash
-dynamic-markdown-site -storage-url gs://my-bucket/docs
+mdnote -storage-url gs://my-bucket/docs
 ```
 
 ## Directory Structure

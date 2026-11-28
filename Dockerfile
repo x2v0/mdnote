@@ -25,12 +25,12 @@ RUN go install github.com/a-h/templ/cmd/templ@${TEMPL_VERSION} \
 
 RUN go build -trimpath \
     -tags netgo,osusergo \
-    -ldflags "-s -w -X github.com/larsartmann/dynamic-markdown-site/internal/version.Version=${VERSION} -X github.com/larsartmann/dynamic-markdown-site/internal/version.Commit=${COMMIT} -X github.com/larsartmann/dynamic-markdown-site/internal/version.BuildDate=${BUILD_DATE}" \
-    -o /out/dynamic-markdown-site ./cmd/mdnote
+    -ldflags "-s -w -X github.com/x2v0/mdnote/internal/version.Version=${VERSION} -X github.com/x2v0/mdnote/internal/version.Commit=${COMMIT} -X github.com/x2v0/mdnote/internal/version.BuildDate=${BUILD_DATE}" \
+    -o /out/mdnote ./cmd/mdnote
 
 FROM gcr.io/distroless/static-debian13:nonroot
 
-COPY --from=builder /out/dynamic-markdown-site /app/dynamic-markdown-site
+COPY --from=builder /out/mdnote /app/mdnote
 
 EXPOSE 8080
 
@@ -47,7 +47,7 @@ VOLUME ["/content"]
 # Distroless images have no shell, curl, or wget. The binary implements the
 # healthcheck subcommand which probes /health and exits 0 on a 200 response.
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
-  CMD ["/app/dynamic-markdown-site", "healthcheck", "--addr", "localhost:8080"]
+  CMD ["/app/mdnote", "healthcheck", "--addr", "localhost:8080"]
 
-ENTRYPOINT ["/app/dynamic-markdown-site"]
+ENTRYPOINT ["/app/mdnote"]
 CMD ["-root", "/content", "-port", "8080", "-cache"]

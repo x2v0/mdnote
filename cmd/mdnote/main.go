@@ -12,11 +12,11 @@ import (
 	"time"
 
 	cockroachdberrors "github.com/cockroachdb/errors"
-	"github.com/larsartmann/dynamic-markdown-site/internal/config"
-	"github.com/larsartmann/dynamic-markdown-site/internal/container"
-	"github.com/larsartmann/dynamic-markdown-site/internal/content"
-	"github.com/larsartmann/dynamic-markdown-site/internal/server"
-	"github.com/larsartmann/dynamic-markdown-site/internal/version"
+	"github.com/x2v0/mdnote/internal/config"
+	"github.com/x2v0/mdnote/internal/container"
+	"github.com/x2v0/mdnote/internal/content"
+	"github.com/x2v0/mdnote/internal/server"
+	"github.com/x2v0/mdnote/internal/version"
 )
 
 const (
@@ -156,9 +156,9 @@ func serveHTTP(ctx context.Context, svc *services, httpServer *http.Server) erro
 
 	go func() {
 		svc.logger.Info("server starting", slog.String("address", httpServer.Addr))
-		fmt.Printf("PORT=%d\n", actualPort) // machine-readable for Android\n
+		fmt.Printf("PORT=%d\n", svc.config.Port) // machine-readable for Android
 		err := httpServer.ListenAndServe()
-		fmt.Printf("PORT=%d\n", actualPort) // machine-readable for Android\n		if err != nil && !errors.Is(err, http.ErrServerClosed) {
+		if err != nil && !errors.Is(err, http.ErrServerClosed) {
 			errChan <- err
 		}
 	}()

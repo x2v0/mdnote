@@ -6,7 +6,7 @@ description: Run Dynamic Markdown Site in Docker for production.
 ## Quick Start
 
 ```bash
-docker run -p 8080:8080 -v ./content:/content ghcr.io/larsartmann/dynamic-markdown-site:latest
+docker run -p 8080:8080 -v ./content:/content ghcr.io/x2v0/mdnote:latest
 ```
 
 ## Image Details
@@ -24,7 +24,7 @@ Since distroless has no shell, the binary implements its own healthcheck subcomm
 
 ```dockerfile
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
-    CMD ["/app/dynamic-markdown-site", "healthcheck", "--addr", "localhost:8080"]
+    CMD ["/app/mdnote", "healthcheck", "--addr", "localhost:8080"]
 ```
 
 The `healthcheck` subcommand probes `/health` and exits 0 on a 200 response.
@@ -34,7 +34,7 @@ The `healthcheck` subcommand probes `/health` and exits 0 on a 200 response.
 ```yaml
 services:
   markdown-site:
-    image: ghcr.io/larsartmann/dynamic-markdown-site:latest
+    image: ghcr.io/x2v0/mdnote:latest
     ports:
       - "8080:8080"
     volumes:
@@ -48,7 +48,7 @@ services:
 docker run -p 8080:8080 \
   -e AWS_ACCESS_KEY_ID=$AWS_ACCESS_KEY_ID \
   -e AWS_SECRET_ACCESS_KEY=$AWS_SECRET_ACCESS_KEY \
-  ghcr.io/larsartmann/dynamic-markdown-site:latest \
+  ghcr.io/x2v0/mdnote:latest \
   -storage-url s3://my-bucket/docs
 ```
 
@@ -64,6 +64,6 @@ The Docker image is built and published by GitHub Actions on every push to `mast
 ### Pull a Specific Version
 
 ```bash
-docker pull ghcr.io/larsartmann/dynamic-markdown-site:v1.0.0
-docker pull ghcr.io/larsartmann/dynamic-markdown-site:latest
+docker pull ghcr.io/x2v0/mdnote:v1.0.0
+docker pull ghcr.io/x2v0/mdnote:latest
 ```

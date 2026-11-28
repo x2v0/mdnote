@@ -6,9 +6,9 @@ import (
 
 	templ "github.com/a-h/templ"
 	"github.com/cockroachdb/errors"
-	"github.com/larsartmann/dynamic-markdown-site/internal/content"
-	"github.com/larsartmann/dynamic-markdown-site/internal/domain"
-	"github.com/larsartmann/dynamic-markdown-site/templates"
+	"github.com/x2v0/mdnote/internal/content"
+	"github.com/x2v0/mdnote/internal/domain"
+	"github.com/x2v0/mdnote/templates"
 )
 
 func (s *Server) renderDirectory(

@@ -13,7 +13,7 @@ The CI `test-race` step failed with:
 ```
 --- FAIL: TestRateLimiter_Concurrent (0.01s)
     ratelimit_test.go:99: expected 100 allowed requests, got 101
-FAIL    github.com/larsartmann/dynamic-markdown-site/internal/server
+FAIL    github.com/x2v0/mdnote/internal/server
 ```
 
 **Root cause:** `TestRateLimiter_Concurrent` constructed the limiter with

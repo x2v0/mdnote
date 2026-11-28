@@ -6,7 +6,7 @@ import (
 	"time"
 
 	"github.com/cockroachdb/errors"
-	"github.com/larsartmann/dynamic-markdown-site/internal/domain"
+	"github.com/x2v0/mdnote/internal/domain"
 	"github.com/maypok86/otter/v2"
 	"github.com/maypok86/otter/v2/stats"
 )

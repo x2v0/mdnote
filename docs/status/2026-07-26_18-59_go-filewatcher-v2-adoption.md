@@ -1,7 +1,7 @@
 # Status Report: go-filewatcher/v2 Adoption
 
 **Date:** 2026-07-26 18:59 CEST
-**Session:** Adopt `github.com/larsartmann/go-filewatcher/v2` to replace manual fsnotify file-watching code
+**Session:** Adopt `github.com/x2v0/go-filewatcher/v2` to replace manual fsnotify file-watching code
 
 ---
 
@@ -17,11 +17,11 @@ Replaced 181 lines of hand-rolled fsnotify boilerplate (recursive directory walk
 
 2. **Context threading** — `main.go` now creates the SIGINT/SIGTERM context once in `run()` and passes it to both `startFileWatcher(ctx, ...)` and `serveHTTP(ctx, ...)`. The file watcher now shuts down cleanly on signal instead of running until process exit. Previously `serveHTTP` created its own context locally.
 
-3. **Dependency added** — `github.com/larsartmann/go-filewatcher/v2 v2.2.1` added as direct dependency. `github.com/fsnotify/fsnotify v1.10.1` demoted to indirect (still required transitively by go-filewatcher).
+3. **Dependency added** — `github.com/x2v0/go-filewatcher/v2 v2.2.1` added as direct dependency. `github.com/fsnotify/fsnotify v1.10.1` demoted to indirect (still required transitively by go-filewatcher).
 
 4. **Pre-existing build break fixed** — `httputil` was pinned at v0.6.0, which imports `encoding/json/v2` in `health.go` (requires `GOEXPERIMENT=jsonv2` or Go 1.27+). Downgraded to `v0.5.0` which uses stable `encoding/json`. This was blocking `go build ./...` before my changes too.
 
-5. **Lint config updated** — `.golangci.yml`: replaced `github.com/fsnotify/fsnotify` with `github.com/larsartmann/go-filewatcher/v2` in depguard allow list. Removed 3 now-unnecessary lint exclusions for `watcher.go` (cyclop, gocognit, nestif) since the new code is simple enough not to trigger them.
+5. **Lint config updated** — `.golangci.yml`: replaced `github.com/fsnotify/fsnotify` with `github.com/x2v0/go-filewatcher/v2` in depguard allow list. Removed 3 now-unnecessary lint exclusions for `watcher.go` (cyclop, gocognit, nestif) since the new code is simple enough not to trigger them.
 
 6. **Nix vendorHash updated** — `flake.nix` vendorHash updated from `sha256-yGS+...` to `sha256-bOGv...`. `nix build . --impure` succeeds.
 
@@ -138,7 +138,7 @@ Nothing. The migration is clean and working. The one thing worth calling out: I 
 
 ## g) Questions (that I CANNOT figure out myself)
 
-1. **Should the watcher's `doRefresh` run in a dedicated package (`internal/watcher`) instead of `cmd/dynamic-markdown-site`?** — Currently it's in `main` package, which makes it untestable with the standard `internal/` pattern. Moving it would enable proper testing but changes the architecture. I can't decide this without knowing your preference on package structure for this project.
+1. **Should the watcher's `doRefresh` run in a dedicated package (`internal/watcher`) instead of `cmd/mdnote`?** — Currently it's in `main` package, which makes it untestable with the standard `internal/` pattern. Moving it would enable proper testing but changes the architecture. I can't decide this without knowing your preference on package structure for this project.
 
 2. **Should I pin `go-error-family` explicitly in `go.mod` as a direct dependency, or leave it as indirect via go-filewatcher?** — It's currently `v0.9.0 // indirect`. The old AGENTS.md said to pin it at v0.6.1, but v0.9.0 doesn't use json/v2. Leaving it indirect means a go-filewatcher version bump could change it silently. Pinning it gives control but adds a direct dependency you didn't ask for.
 

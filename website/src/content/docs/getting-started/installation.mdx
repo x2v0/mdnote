@@ -11,7 +11,7 @@ description: Install and run Dynamic Markdown Site.
 ## Docker (Fastest)
 
 ```bash
-docker run -p 8080:8080 -v ./content:/content ghcr.io/larsartmann/dynamic-markdown-site:latest
+docker run -p 8080:8080 -v ./content:/content ghcr.io/x2v0/mdnote:latest
 ```
 
 Open [http://localhost:8080](http://localhost:8080).
@@ -19,8 +19,8 @@ Open [http://localhost:8080](http://localhost:8080).
 ## Build from Source
 
 ```bash
-git clone https://github.com/LarsArtmann/dynamic-markdown-site.git
-cd dynamic-markdown-site
+git clone https://github.com/LarsArtmann/mdnote.git
+cd mdnote
 
 # Install Templ CLI
 go install github.com/a-h/templ/cmd/templ@latest
@@ -29,26 +29,26 @@ go install github.com/a-h/templ/cmd/templ@latest
 templ generate
 
 # Build the binary
-go build -o dynamic-markdown-site ./cmd/dynamic-markdown-site
+go build -o mdnote ./cmd/mdnote
 
 # Run against a directory of markdown
-./dynamic-markdown-site -root ./content
+./mdnote -root ./content
 ```
 
 ## Nix
 
 ```bash
-NIXPKGS_ALLOW_UNFREE=1 nix run github:LarsArtmann/dynamic-markdown-site --impure
+NIXPKGS_ALLOW_UNFREE=1 nix run github:LarsArtmann/mdnote --impure
 ```
 
 ## Pre-built Binary
 
-Download the latest release from [GitHub Releases](https://github.com/LarsArtmann/dynamic-markdown-site/releases).
+Download the latest release from [GitHub Releases](https://github.com/LarsArtmann/mdnote/releases).
 
 ## Verify
 
 ```bash
-dynamic-markdown-site -root ./content
+mdnote -root ./content
 # Server starting on :8080
 ```
 

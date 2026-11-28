@@ -3,7 +3,7 @@
 
 version: 2
 
-project_name: dynamic-markdown-site
+project_name: mdnote
 
 before:
   hooks:
@@ -11,9 +11,9 @@ before:
     - templ generate
 
 builds:
-  - id: dynamic-markdown-site
+  - id: mdnote
     main: ./cmd/mdnote
-    binary: dynamic-markdown-site
+    binary: mdnote
     env:
       - CGO_ENABLED=0
     goos:
@@ -33,9 +33,9 @@ builds:
       - osusergo
     ldflags:
       - -s -w
-      - -X github.com/larsartmann/dynamic-markdown-site/internal/version.Version={{.Version}}
-      - -X github.com/larsartmann/dynamic-markdown-site/internal/version.Commit={{.Commit}}
-      - -X github.com/larsartmann/dynamic-markdown-site/internal/version.BuildDate={{.Date}}
+      - -X github.com/x2v0/mdnote/internal/version.Version={{.Version}}
+      - -X github.com/x2v0/mdnote/internal/version.Commit={{.Commit}}
+      - -X github.com/x2v0/mdnote/internal/version.BuildDate={{.Date}}
 
 archives:
   - id: default
@@ -88,9 +88,9 @@ sboms:
   - artifacts: archive
 
 homebrew_casks:
-  - name: dynamic-markdown-site
+  - name: mdnote
     skip_upload: true
-    homepage: https://github.com/LarsArtmann/dynamic-markdown-site
+    homepage: https://github.com/LarsArtmann/mdnote
     description: "Blazing-fast markdown site generator with live reload"
     license: LicenseRef-Proprietary
     repository:
@@ -99,50 +99,50 @@ homebrew_casks:
     directory: Casks
     commit_author:
       name: goreleaserbot
-      email: goreleaser@larsartmann.com
+      email: goreleaser@x2v0.com
     binaries:
-      - dynamic-markdown-site
+      - mdnote
     caveats: |
       Verify the installation by running:
-        dynamic-markdown-site --version
+        mdnote --version
 
 nfpms:
   - id: default
-    package_name: dynamic-markdown-site
+    package_name: mdnote
     file_name_template: "{{ .ConventionalFileName }}"
-    homepage: https://github.com/LarsArtmann/dynamic-markdown-site
+    homepage: https://github.com/LarsArtmann/mdnote
     description: "Blazing-fast markdown site generator with live reload"
     license: LicenseRef-Proprietary
-    maintainer: "Lars Artmann <lars@larsartmann.com>"
+    maintainer: "Lars Artmann <lars@x2v0.com>"
     formats:
       - deb
       - rpm
       - apk
     contents:
       - src: LICENSE
-        dst: /usr/share/doc/dynamic-markdown-site/LICENSE
+        dst: /usr/share/doc/mdnote/LICENSE
       - src: README.md
-        dst: /usr/share/doc/dynamic-markdown-site/README.md
+        dst: /usr/share/doc/mdnote/README.md
     deb:
       fields:
-        Bugs: https://github.com/LarsArtmann/dynamic-markdown-site/issues
+        Bugs: https://github.com/LarsArtmann/mdnote/issues
 nix:
-  - name: dynamic-markdown-site
+  - name: mdnote
     skip_upload: auto
     repository:
       owner: LarsArtmann
       name: nur-packages
-    homepage: https://github.com/LarsArtmann/dynamic-markdown-site
+    homepage: https://github.com/LarsArtmann/mdnote
     description: "Blazing-fast markdown site generator with live reload"
     license: unfree
     formatter: nixfmt
-    path: pkgs/dynamic-markdown-site/default.nix
+    path: pkgs/mdnote/default.nix
     install: |
       mkdir -p $out/bin
-      cp -vr ./{binary} $out/bin/dynamic-markdown-site
+      cp -vr ./{binary} $out/bin/mdnote
 
 scoops:
-  - name: dynamic-markdown-site
+  - name: mdnote
     skip_upload: true
     repository:
       owner: LarsArtmann
@@ -150,35 +150,35 @@ scoops:
     directory: Scoop
     commit_author:
       name: goreleaserbot
-      email: goreleaser@larsartmann.com
-    homepage: "https://github.com/LarsArtmann/dynamic-markdown-site"
+      email: goreleaser@x2v0.com
+    homepage: "https://github.com/LarsArtmann/mdnote"
     description: "Blazing-fast markdown site generator with live reload"
     license: LicenseRef-Proprietary
 
 release:
   github:
     owner: LarsArtmann
-    name: dynamic-markdown-site
+    name: mdnote
   draft: false
   prerelease: auto
-  name_template: "dynamic-markdown-site v{{.Version}}"
+  name_template: "mdnote v{{.Version}}"
   footer: |
     ## Installation
 
     **Homebrew (cask):**
     ```bash
     brew tap LarsArtmann/tap
-    brew install --cask dynamic-markdown-site
+    brew install --cask mdnote
     ```
 
     **Nix:**
     ```bash
-    nix run github:LarsArtmann/nur-packages#dynamic-markdown-site
+    nix run github:LarsArtmann/nur-packages#mdnote
     ```
 
     **Docker:**
     ```bash
-    docker pull ghcr.io/larsartmann/dynamic-markdown-site:{{.Version}}
+    docker pull ghcr.io/x2v0/mdnote:{{.Version}}
     ```
 
     Download the appropriate binary for your platform from the assets below.

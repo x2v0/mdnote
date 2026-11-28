@@ -43,22 +43,22 @@ Open [http://localhost:8080](http://localhost:8080) — your markdown files are 
 
 ```bash
 # Serve directly from an S3 bucket
-dynamic-markdown-site -storage-url s3://my-bucket/docs
+mdnote -storage-url s3://my-bucket/docs
 
 # Or Google Cloud Storage
-dynamic-markdown-site -storage-url gs://my-bucket/docs
+mdnote -storage-url gs://my-bucket/docs
 ```
 
 ## Installation
 
 ### Pre-built Binary
 
-Download the latest release from [GitHub Releases](https://github.com/LarsArtmann/dynamic-markdown-site/releases).
+Download the latest release from [GitHub Releases](https://github.com/LarsArtmann/mdnote/releases).
 
 ### Docker
 
 ```bash
-docker run -p 8080:8080 -v ./content:/content ghcr.io/larsartmann/dynamic-markdown-site:latest
+docker run -p 8080:8080 -v ./content:/content ghcr.io/x2v0/mdnote:latest
 ```
 
 ### Build from Source
@@ -66,13 +66,13 @@ docker run -p 8080:8080 -v ./content:/content ghcr.io/larsartmann/dynamic-markdo
 ```bash
 # Requires Go 1.26+ and the Templ CLI
 go install github.com/a-h/templ/cmd/templ@latest
-go build -o dynamic-markdown-site ./cmd/dynamic-markdown-site
+go build -o mdnote ./cmd/mdnote
 ```
 
 ### Nix
 
 ```bash
-NIXPKGS_ALLOW_UNFREE=1 nix run github:LarsArtmann/dynamic-markdown-site --impure
+NIXPKGS_ALLOW_UNFREE=1 nix run github:LarsArtmann/mdnote --impure
 ```
 
 ## Usage
@@ -80,7 +80,7 @@ NIXPKGS_ALLOW_UNFREE=1 nix run github:LarsArtmann/dynamic-markdown-site --impure
 ### CLI Flags
 
 ```bash
-dynamic-markdown-site [flags]
+mdnote [flags]
 ```
 
 | Flag           | Default | Description                                                           |
@@ -198,11 +198,11 @@ The image uses Google's distroless runtime — no shell, no package manager, min
 
 ```dockerfile
 FROM gcr.io/distroless/static-debian13:nonroot
-COPY dynamic-markdown-site /app/dynamic-markdown-site
+COPY mdnote /app/mdnote
 USER 65532:65532
 HEALTHCHECK \
-  CMD ["/app/dynamic-markdown-site", "healthcheck", "--addr", "localhost:8080"]
-ENTRYPOINT ["/app/dynamic-markdown-site"]
+  CMD ["/app/mdnote", "healthcheck", "--addr", "localhost:8080"]
+ENTRYPOINT ["/app/mdnote"]
 CMD ["-root", "/content", "-port", "8080", "-cache"]
 ```
 
@@ -210,16 +210,16 @@ Multi-arch images (amd64, arm64) are published to GitHub Container Registry:
 
 ```bash
 # Pull the latest image
-docker pull ghcr.io/larsartmann/dynamic-markdown-site:latest
+docker pull ghcr.io/x2v0/mdnote:latest
 
 # Run with local content
-docker run -p 8080:8080 -v ./content:/content ghcr.io/larsartmann/dynamic-markdown-site:latest
+docker run -p 8080:8080 -v ./content:/content ghcr.io/x2v0/mdnote:latest
 
 # Run with S3 backend
 docker run -p 8080:8080 \
   -e AWS_ACCESS_KEY_ID=$AWS_ACCESS_KEY_ID \
   -e AWS_SECRET_ACCESS_KEY=$AWS_SECRET_ACCESS_KEY \
-  ghcr.io/larsartmann/dynamic-markdown-site:latest \
+  ghcr.io/x2v0/mdnote:latest \
   -storage-url s3://my-bucket/docs
 ```
 
@@ -263,13 +263,13 @@ go test ./... -race -cover
 golangci-lint run ./...
 
 # Run in dev mode
-go run ./cmd/dynamic-markdown-site -dev -root ./content
+go run ./cmd/mdnote -dev -root ./content
 ```
 
 ## Architecture
 
 ```
-cmd/dynamic-markdown-site/
+cmd/mdnote/
 ├── main.go              # Entry point, graceful shutdown
 ├── healthcheck.go       # Docker HEALTHCHECK subcommand
 └── watcher.go           # File system watcher (dev mode)

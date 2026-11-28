@@ -27,7 +27,7 @@ import (
 	"strings"
 
 	"github.com/cockroachdb/errors"
-	"github.com/larsartmann/dynamic-markdown-site/internal/domain"
+	"github.com/x2v0/mdnote/internal/domain"
 )
 
 // SearchResult represents a single search result.

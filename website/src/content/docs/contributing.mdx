@@ -16,8 +16,8 @@ NIXPKGS_ALLOW_UNFREE=1 nix develop --impure
 Or without Nix:
 
 ```bash
-git clone https://github.com/LarsArtmann/dynamic-markdown-site.git
-cd dynamic-markdown-site
+git clone https://github.com/LarsArtmann/mdnote.git
+cd mdnote
 go mod download
 go install github.com/a-h/templ/cmd/templ@latest
 ```
@@ -29,7 +29,7 @@ go install github.com/a-h/templ/cmd/templ@latest
 templ generate
 
 # Build
-go build ./cmd/dynamic-markdown-site
+go build ./cmd/mdnote
 ```
 
 ## Testing

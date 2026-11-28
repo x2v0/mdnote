@@ -115,7 +115,7 @@ The `.gitignore` ignores `bun.lock`, but I used `bun install` which created `bun
 
 6. Add an OG/social preview image (1200x630 PNG)
 7. Add a favicon set (apple-touch-icon, 32x32, 16x16 ICO)
-8. Add screenshots of the actual dynamic-markdown-site UI to the website
+8. Add screenshots of the actual mdnote UI to the website
 9. Add a D2 architecture diagram to the docs (dogfooding)
 10. Add a Mermaid flowchart to the quick-start guide
 11. Write a "Performance" guide page with benchmark numbers

@@ -3,7 +3,7 @@ package server
 import (
 	"testing"
 
-	"github.com/larsartmann/dynamic-markdown-site/internal/domain"
+	"github.com/x2v0/mdnote/internal/domain"
 )
 
 // paths creates a slice of URLPath from string paths.

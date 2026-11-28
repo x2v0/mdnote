@@ -16,7 +16,7 @@ the dependencies reachable?". A repository blip returned 503 (after the
 of degraded-but-serving states, and per-dependency detail was ad-hoc JSON
 assembled in the handler.
 
-The workspace maintains [go-health](https://github.com/larsartmann/go-health)
+The workspace maintains [go-health](https://github.com/x2v0/go-health)
 — a Kubernetes health-probe SDK built specifically for samber/do v2
 containers: it sweeps the DI injector, classifies services as critical or
 non-critical, caches verdicts on a refresh interval, and serves the
@@ -29,7 +29,7 @@ see that degradation.
 
 ## Decision
 
-1. Adopt `github.com/larsartmann/go-health` v0.8.1.
+1. Adopt `github.com/x2v0/go-health` v0.8.1.
 2. The content repository is the **only critical** service: readiness (`/readyz`)
    and the `/health` alias return 503 exactly when the repository check fails.
 3. The diagram renderer is a **non-critical** check: when D2 is unavailable it

@@ -1,7 +1,7 @@
 # Status Report: Pipeline Fix, Findings Gate, and DI Refactor
 
 **Date:** 2026-09-13 14:52 CEST
-**Repo:** dynamic-markdown-site @ `master`, working tree clean, **7 commits ahead of origin (unpushed)**
+**Repo:** mdnote @ `master`, working tree clean, **7 commits ahead of origin (unpushed)**
 **Session trigger:** "fix!" on a transcript showing (1) BuildFlow failing on `pnpm-audit`, (2) a pre-push hook failing golangci-lint with 8 issues, (3) an interrupted `git town sync` waiting for `continue`.
 
 ---
@@ -33,7 +33,7 @@ All three original blockers were fixed and pushed. The BuildFlow findings gate t
 - `internal/server/suggestions.go:96-125` — `levenshteinDistance` violated `makezero` (`always: true` forbids `make([]T, n>0)`). Restructured DP rows: `make([]int, 0, len(a)+1)`, `curr = curr[:0]` + `append` per row, `prev = curr` swap. Same O(min(n,m)) space, no allocation per row.
 - `internal/server/suggestions_test.go:11` — `paths()` helper: `make(0, len)` + append.
 - `internal/domain/types_test.go:625` — `generateWords`: `make(0, n)` + `for range n { append }`.
-- `cmd/dynamic-markdown-site/healthcheck_test.go:43` — `make + copy` → `slices.Clone(os.Args)`.
+- `cmd/mdnote/healthcheck_test.go:43` — `make + copy` → `slices.Clone(os.Args)`.
 - `internal/server/sitemap_test.go:72` + 4 call sites in `handlers_test.go` — `unparam`: `addTestDir` always received `"/docs", "Docs"`; dropped both parameters, hardcoded in the helper, updated all 5 call sites.
 
 ### 2. BuildFlow `pnpm-audit` hard failure resolved
@@ -57,7 +57,7 @@ Every flagged site was individually inspected before suppressing. All are provab
 
 ### 5. branching-flow NIL_POINTER_DEREF 3 → 0
 
-- `cmd/dynamic-markdown-site/healthcheck.go:49,52` — `flag.String`/`flag.Int` return non-nil pointers by contract.
+- `cmd/mdnote/healthcheck.go:49,52` — `flag.String`/`flag.Int` return non-nil pointers by contract.
 - `internal/server/render.go:117` — verified `HTMLCache.GetOrCompute` returns `&val, nil` (never nil on nil error) before suppressing.
 - Suppressed with `//nolint:branching-flow` (the typed `:panic` form is rejected by golangci's nolintlint — tool interop conflict, documented in AGENTS.md).
 
@@ -66,7 +66,7 @@ Every flagged site was individually inspected before suppressing. All are provab
 Followed the samber-do-best-practices skill:
 
 - `internal/container/container.go` — all provider closures (`provideLogger`, `provideRepository`, `provideSearcher`, `provideServer`) now resolve via `do.Invoke[T]` with wrapped errors; the seven `MustInvoke` accessor methods became: four accessors returning `(T, error)` via `do.Invoke` (Config, Logger, Repository, Server) and three deleted as dead code (Cache, Renderer, Searcher — zero callers).
-- `cmd/dynamic-markdown-site/main.go` — `setupServices` now handles resolution errors explicitly.
+- `cmd/mdnote/main.go` — `setupServices` now handles resolution errors explicitly.
 - `internal/container/container_test.go` — rewritten for the new API across 4 test functions.
 
 ### 7. go-structure-linter findings

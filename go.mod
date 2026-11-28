@@ -1,4 +1,4 @@
-module github.com/larsartmann/dynamic-markdown-site
+module github.com/x2v0/mdnote
 
 go 1.27
 

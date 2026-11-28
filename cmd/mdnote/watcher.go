@@ -5,8 +5,8 @@ import (
 	"log/slog"
 	"time"
 
-	"github.com/larsartmann/dynamic-markdown-site/internal/content"
-	"github.com/larsartmann/dynamic-markdown-site/internal/server"
+	"github.com/x2v0/mdnote/internal/content"
+	"github.com/x2v0/mdnote/internal/server"
 	filewatcher "github.com/larsartmann/go-filewatcher/v2"
 )
 

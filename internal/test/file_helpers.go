@@ -1,4 +1,4 @@
-// Package test provides shared test helpers for the dynamic-markdown-site project.
+// Package test provides shared test helpers for the mdnote project.
 package test
 
 import (
@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/larsartmann/dynamic-markdown-site/internal/domain"
+	"github.com/x2v0/mdnote/internal/domain"
 )
 
 const (

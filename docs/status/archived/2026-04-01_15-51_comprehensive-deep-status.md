@@ -297,7 +297,7 @@ sitemap_test.go:244 use assert.InEpsilon instead of direct float compare
 | `internal/domain`           | 75.8%    | ~400          |
 | `internal/content`          | 72.6%    | ~1200         |
 | `internal/container`        | 0.0%     | ~200          |
-| `cmd/dynamic-markdown-site` | N/A      | ~200          |
+| `cmd/mdnote` | N/A      | ~200          |
 | `internal/testutil`         | N/A      | ~100          |
 | `internal/version`          | N/A      | ~20           |
 

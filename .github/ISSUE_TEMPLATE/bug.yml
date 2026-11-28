@@ -17,7 +17,7 @@ body:
     attributes:
       label: Reproduction steps
       placeholder: |
-        1. Start the server with `dynamic-markdown-site -dev -root ./content`
+        1. Start the server with `mdnote -dev -root ./content`
         2. Request ...
         3. See error
     validations:
@@ -42,7 +42,7 @@ body:
     id: version
     attributes:
       label: Version or commit
-      placeholder: dynamic-markdown-site --version, or the commit SHA
+      placeholder: mdnote --version, or the commit SHA
     validations:
       required: true
   - type: textarea

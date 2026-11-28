@@ -12,7 +12,7 @@
 ### Code Changes Completed
 
 1. **Fixed `types_test.go:449`** — Updated `domain.NewRenderedFile(...)` to `domain.NewRenderedFileWithContent(node, domain.RenderedContent{...})` to match new Renderer interface architecture (commit `4233fdc`)
-2. **Docker workflow fix** — Changed `IMAGE_NAME` from `${{ github.repository }}` to explicit `ghcr.io/larsartmann/dynamic-markdown-site` for reproducibility
+2. **Docker workflow fix** — Changed `IMAGE_NAME` from `${{ github.repository }}` to explicit `ghcr.io/x2v0/mdnote` for reproducibility
 
 ### Recent Commits (All Clean)
 
@@ -70,7 +70,7 @@ d7358d3 docs(features): add admonition blocks, sitemap, robots.txt, and fix draf
 - `go test ./...` fails with missing cache files (`vet.cfg`, `_pkg_.a`)
 - Error: `can't create $WORK/bXXX/_pkg_.a: open $WORK/bXXX/_pkg_.a: no such file or directory`
 - Multiple packages failing: `internal/content`, `internal/renderer`, `internal/server`
-- Cache directories locked, cannot delete: `rm: cannot remove '/Users/larsartmann/Library/Caches/go-build/XX': Directory not empty`
+- Cache directories locked, cannot delete: `rm: cannot remove '/Users/x2v0/Library/Caches/go-build/XX': Directory not empty`
 
 **Root Cause:**
 
@@ -82,10 +82,10 @@ d7358d3 docs(features): add admonition blocks, sitemap, robots.txt, and fix draf
 **Evidence:**
 
 ```
-FAIL	github.com/larsartmann/dynamic-markdown-site/internal/content [build failed]
-FAIL	github.com/larsartmann/dynamic-markdown-site/internal/renderer [build failed]
+FAIL	github.com/x2v0/mdnote/internal/content [build failed]
+FAIL	github.com/x2v0/mdnote/internal/renderer [build failed]
 can't create $WORK/b654/_pkg_.a: open $WORK/b654/_pkg_.a: no such file or directory
-rm: cannot remove '/Users/larsartmann/Library/Caches/go-build/61': Directory not empty
+rm: cannot remove '/Users/x2v0/Library/Caches/go-build/61': Directory not empty
 ```
 
 **Impact:**

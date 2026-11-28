@@ -1,7 +1,7 @@
 # Status Report: Docs-Health AUDIT Pass — 28 Reports Annotated, 17 Archived, Living Docs Rebuilt
 
 **Date:** 2026-09-27 04:30 CEST
-**Repo:** dynamic-markdown-site @ `master`, working tree clean (auto-commit daemon committed all session work)
+**Repo:** mdnote @ `master`, working tree clean (auto-commit daemon committed all session work)
 **Session trigger:** "View ALL \*\*/2026-0\* files! Execute the docs-health SKILL! PROPERLY! (…) TODO_LIST.md, CHANGELOG.md, AGENTS.md, README.md, ROADMAP.md, and FEATURES.md must be all SUPERB! (…) Archive FULLY done and UPDATED (inline strikethrough) .md files!"
 **Mode:** docs-health AUDIT (VERIFY + HARVEST + ANNOTATE + ARCHIVE + rebuild)
 

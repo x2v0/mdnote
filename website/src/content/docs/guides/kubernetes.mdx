@@ -22,14 +22,14 @@ Readiness responses are cached and refreshed by an internal sweep (`-probe-inter
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: dynamic-markdown-site
+  name: mdnote
 spec:
   replicas: 2
   template:
     spec:
       containers:
         - name: site
-          image: ghcr.io/larsartmann/dynamic-markdown-site:latest
+          image: ghcr.io/x2v0/mdnote:latest
           ports:
             - containerPort: 8080
           volumeMounts:
@@ -83,7 +83,7 @@ The Docker image ships a `HEALTHCHECK` using the binary's own `healthcheck` subc
 
 ```dockerfile
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
-    CMD ["/app/dynamic-markdown-site", "healthcheck", "--addr", "localhost:8080"]
+    CMD ["/app/mdnote", "healthcheck", "--addr", "localhost:8080"]
 ```
 
 `--start-period=10s` mirrors the blob construction timeout: health-check failures during the first 10 seconds do not count against `--retries`. If you override the image's health check for blob deployments on slow credential paths, raise `--start-period` to at least your observed credential-discovery time.

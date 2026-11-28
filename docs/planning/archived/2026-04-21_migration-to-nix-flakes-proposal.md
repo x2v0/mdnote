@@ -81,7 +81,7 @@ The following tools are required to develop, build, and release this project:
 5. templ generate          # code-gen .templ → .go
 6. just test               # go test ./... -cover
 7. just lint               # golangci-lint run ./...
-8. just run-dev            # go run ./cmd/dynamic-markdown-site -dev -root ./content
+8. just run-dev            # go run ./cmd/mdnote -dev -root ./content
 ```
 
 ### 2.3 Current Build & CI Pipeline
@@ -132,7 +132,7 @@ The flake will provide these outputs:
 
 | Output                  | Type               | Purpose                                                             |
 | ----------------------- | ------------------ | ------------------------------------------------------------------- |
-| `packages.default`      | Go binary          | The `dynamic-markdown-site` executable                              |
+| `packages.default`      | Go binary          | The `mdnote` executable                              |
 | `packages.oci-image`    | Docker/OCI tarball | Minimal container image (replaces Dockerfile)                       |
 | `devShells.default`     | Shell env          | All tools for development (Go, templ, golangci-lint, golines, just) |
 | `checks.test`           | Nix check          | Run `go test ./...`                                                 |
@@ -147,7 +147,7 @@ The flake will provide these outputs:
 
 ```nix
 packages.default = pkgs.buildGoModule {
-  pname = "dynamic-markdown-site";
+  pname = "mdnote";
   version = "0.1.0"; # or derived from git tag
 
   src = ./.;
@@ -162,9 +162,9 @@ packages.default = pkgs.buildGoModule {
 
   ldflags = [
     "-s" "-w"
-    "-X github.com/larsartmann/dynamic-markdown-site/internal/version.Version=${version}"
-    "-X github.com/larsartmann/dynamic-markdown-site/internal/version.Commit=${self.rev or "dirty"}"
-    "-X github.com/larsartmann/dynamic-markdown-site/internal/version.BuildDate=1970-01-01T00:00:00Z"
+    "-X github.com/x2v0/mdnote/internal/version.Version=${version}"
+    "-X github.com/x2v0/mdnote/internal/version.Commit=${self.rev or "dirty"}"
+    "-X github.com/x2v0/mdnote/internal/version.BuildDate=1970-01-01T00:00:00Z"
   ];
 
   tags = [ "netgo" ];
@@ -173,7 +173,7 @@ packages.default = pkgs.buildGoModule {
 
   meta = {
     description = "Type-safe markdown-to-website converter";
-    mainProgram = "dynamic-markdown-site";
+    mainProgram = "mdnote";
   };
 };
 ```
@@ -200,7 +200,7 @@ devShells.default = pkgs.mkShell {
   ];
 
   shellHook = ''
-    echo "dynamic-markdown-site dev shell"
+    echo "mdnote dev shell"
     echo "Go:        $(go version)"
     echo "templ:     $(templ version)"
     echo "golangci:  $(golangci-lint version)"
@@ -221,7 +221,7 @@ This replaces all manual installation steps. `nix develop` (or `direnv` with `.e
 
 ```nix
 packages.oci-image = pkgs.dockerTools.buildLayeredImage {
-  name = "ghcr.io/larsartmann/dynamic-markdown-site";
+  name = "ghcr.io/x2v0/mdnote";
   tag = self.shortRev or "latest";
 
   contents = [
@@ -241,7 +241,7 @@ packages.oci-image = pkgs.dockerTools.buildLayeredImage {
       "DYNAMIC_MARKDOWN_ROOT=/content"
     ];
     Volumes = { "/content" = { }; };
-    Cmd = [ "/bin/dynamic-markdown-site" "-root" "/content" "-port" "8080" "-cache" ];
+    Cmd = [ "/bin/mdnote" "-root" "/content" "-port" "8080" "-cache" ];
   };
 
   maxLayers = 120;
@@ -306,7 +306,7 @@ apps = {
   run-dev = {
     type = "app";
     program = "${pkgs.writeShellScriptBin "run-dev" ''
-      ${pkgs.go_1_26}/bin/go run ./cmd/dynamic-markdown-site -dev -root ./content
+      ${pkgs.go_1_26}/bin/go run ./cmd/mdnote -dev -root ./content
     ''}/bin/run-dev";
   };
 };
@@ -350,7 +350,7 @@ Files to **keep unchanged** (at least initially):
 
 ```nix
 {
-  description = "dynamic-markdown-site — Type-safe markdown-to-website converter";
+  description = "mdnote — Type-safe markdown-to-website converter";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -375,8 +375,8 @@ Files to **keep unchanged** (at least initially):
         golines = pkgs.golines;
 
         # The main Go package
-        dynamic-markdown-site = pkgs.buildGoModule {
-          pname = "dynamic-markdown-site";
+        mdnote = pkgs.buildGoModule {
+          pname = "mdnote";
           inherit version;
 
           src = self;
@@ -393,9 +393,9 @@ Files to **keep unchanged** (at least initially):
 
           ldflags = [
             "-s" "-w"
-            "-X github.com/larsartmann/dynamic-markdown-site/internal/version.Version=${version}"
-            "-X github.com/larsartmann/dynamic-markdown-site/internal/version.Commit=${self.rev or "dirty"}"
-            "-X github.com/larsartmann/dynamic-markdown-site/internal/version.BuildDate=1970-01-01T00:00:00Z"
+            "-X github.com/x2v0/mdnote/internal/version.Version=${version}"
+            "-X github.com/x2v0/mdnote/internal/version.Commit=${self.rev or "dirty"}"
+            "-X github.com/x2v0/mdnote/internal/version.BuildDate=1970-01-01T00:00:00Z"
           ];
 
           tags = [ "netgo" ];
@@ -404,7 +404,7 @@ Files to **keep unchanged** (at least initially):
 
           meta = {
             description = "Type-safe, high-performance markdown-to-website converter";
-            mainProgram = "dynamic-markdown-site";
+            mainProgram = "mdnote";
             license = pkgs.lib.licenses.unfree; # Proprietary per LICENSE
           };
         };
@@ -413,14 +413,14 @@ Files to **keep unchanged** (at least initially):
       {
         # --- Packages ---
         packages = {
-          default = dynamic-markdown-site;
+          default = mdnote;
 
           oci-image = pkgs.dockerTools.buildLayeredImage {
-            name = "ghcr.io/larsartmann/dynamic-markdown-site";
+            name = "ghcr.io/x2v0/mdnote";
             tag = self.shortRev or "latest";
 
             contents = [
-              dynamic-markdown-site
+              mdnote
               pkgs.cacert
               pkgs.tzdata
             ];
@@ -436,7 +436,7 @@ Files to **keep unchanged** (at least initially):
                 "DYNAMIC_MARKDOWN_ROOT=/content"
               ];
               Volumes = { "/content" = { }; };
-              Cmd = [ "/bin/dynamic-markdown-site" "-root" "/content" "-port" "8080" "-cache" ];
+              Cmd = [ "/bin/mdnote" "-root" "/content" "-port" "8080" "-cache" ];
             };
 
             maxLayers = 120;
@@ -454,7 +454,7 @@ Files to **keep unchanged** (at least initially):
           ];
 
           shellHook = ''
-            echo "dynamic-markdown-site dev shell"
+            echo "mdnote dev shell"
             echo "Go:       $(go version)"
             echo "templ:    $(templ version)"
             echo "lint:     $(golangci-lint version --short)"
@@ -503,7 +503,7 @@ Files to **keep unchanged** (at least initially):
           program = "${pkgs.writeShellScriptBin "run-dev" ''
             cd ${self}
             templ generate
-            go run ./cmd/dynamic-markdown-site -dev -root ./content
+            go run ./cmd/mdnote -dev -root ./content
           ''}/bin/run-dev";
         };
       }
@@ -525,7 +525,7 @@ nix-shell:
 # Build via Nix
 nix-build:
     nix build .#default
-    @echo "Binary: ./result/bin/dynamic-markdown-site"
+    @echo "Binary: ./result/bin/mdnote"
 
 # Build OCI image via Nix
 nix-image:
@@ -616,7 +616,7 @@ jobs:
 | ---- | -------------------------------------------------------------- | ------------------------------------------ |
 | 2.1  | Add `packages.default` to flake.nix                            | `nix build` produces binary                |
 | 2.2  | Fix `vendorHash` (run build, copy reported hash)               | Build succeeds                             |
-| 2.3  | Verify binary runs: `./result/bin/dynamic-markdown-site -help` | Output matches expected                    |
+| 2.3  | Verify binary runs: `./result/bin/mdnote -help` | Output matches expected                    |
 | 2.4  | Add `checks.test` and `checks.lint`                            | `nix flake check` passes                   |
 | 2.5  | Add `formatter` and `apps.run-dev`                             | `nix fmt` and `nix run .#run-dev` work     |
 | 2.6  | Update `justfile` with Nix tasks                               | `just nix-build` and `just nix-check` work |

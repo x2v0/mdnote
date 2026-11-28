@@ -9,9 +9,9 @@ Only the latest `master` branch and the most recent tagged release receive secur
 **Do not open a public issue for security reports.**
 
 Use GitHub's private vulnerability reporting:
-<https://github.com/LarsArtmann/dynamic-markdown-site/security/advisories/new>
+<https://github.com/LarsArtmann/mdnote/security/advisories/new>
 
-Alternatively, email <lars@larsartmann.com> (include "dynamic-markdown-site security" in the subject).
+Alternatively, email <lars@x2v0.com> (include "mdnote security" in the subject).
 
 Please include:
 

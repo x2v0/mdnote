@@ -256,7 +256,7 @@ For a **markdown-to-HTML web server**, this is enormous dependency overhead. The
 | Project size     | 2.4MB                                                  |
 | Git status       | **Clean** (nothing to commit)                          |
 | Branch           | master (up to date with origin/master)                 |
-| Remote           | `git@github.com:LarsArtmann/dynamic-markdown-site.git` |
+| Remote           | `git@github.com:LarsArtmann/mdnote.git` |
 | Unpushed commits | **0** (everything is pushed)                           |
 
 ## Key Commits (Recent)

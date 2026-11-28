@@ -37,7 +37,7 @@
             inherit system;
             config.allowUnfree = true;
           };
-          pname = "dynamic-markdown-site";
+          pname = "mdnote";
           version = self.rev or self.dirtyRev or "dev";
           vendorHash = import ./vendorHash.nix;
 
@@ -52,9 +52,9 @@
           ldflags = [
             "-s"
             "-w"
-            "-X github.com/larsartmann/dynamic-markdown-site/internal/version.Version=${version}"
-            "-X github.com/larsartmann/dynamic-markdown-site/internal/version.Commit=${version}"
-            "-X github.com/larsartmann/dynamic-markdown-site/internal/version.BuildDate=unknown"
+            "-X github.com/x2v0/mdnote/internal/version.Version=${version}"
+            "-X github.com/x2v0/mdnote/internal/version.Commit=${version}"
+            "-X github.com/x2v0/mdnote/internal/version.BuildDate=unknown"
           ];
 
           pkg = pkgs.buildGoModule.override { go = pkgs.go_1_27; } {
@@ -89,7 +89,7 @@
 
             meta = with lib; {
               description = "Blazing-fast markdown site generator with live reload";
-              homepage = "https://github.com/LarsArtmann/dynamic-markdown-site";
+              homepage = "https://github.com/LarsArtmann/mdnote";
               license = licenses.unfree;
               mainProgram = pname;
               platforms = lib.platforms.unix;
@@ -189,7 +189,7 @@
 
       flake = {
         overlays.default = final: _prev: {
-          dynamic-markdown-site = final.callPackage ./package.nix { };
+          mdnote = final.callPackage ./package.nix { };
         };
       };
     };

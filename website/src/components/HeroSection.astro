@@ -5,7 +5,7 @@ import Icon from './Icon.astro';
 
 async function getGitHubStars(): Promise<number | null> {
   try {
-    const response = await fetch('https://api.github.com/repos/LarsArtmann/dynamic-markdown-site', {
+    const response = await fetch('https://api.github.com/repos/LarsArtmann/mdnote', {
       headers: {
         'Accept': 'application/vnd.github.v3+json',
       },
@@ -22,13 +22,13 @@ const stars = await getGitHubStars();
 const starsText = stars !== null ? `${stars} Stars` : 'Star on GitHub';
 
 const highlightedCode = `<span class="text-code-comment"># Serve a local directory</span>
-<span class="text-accent">dynamic-markdown-site</span> <span class="text-amber">-dev</span> <span class="text-amber">-root</span> ./docs
+<span class="text-accent">mdnote</span> <span class="text-amber">-dev</span> <span class="text-amber">-root</span> ./docs
 
 <span class="text-code-comment"># Or serve from S3</span>
-<span class="text-accent">dynamic-markdown-site</span> <span class="text-amber">-storage-url</span> s3://my-bucket/docs
+<span class="text-accent">mdnote</span> <span class="text-amber">-storage-url</span> s3://my-bucket/docs
 
 <span class="text-code-comment"># Or from Google Cloud Storage</span>
-<span class="text-accent">dynamic-markdown-site</span> <span class="text-amber">-storage-url</span> gs://my-bucket/docs`;
+<span class="text-accent">mdnote</span> <span class="text-amber">-storage-url</span> gs://my-bucket/docs`;
 
 const metrics = [
   { value: '0', label: 'Config files' },

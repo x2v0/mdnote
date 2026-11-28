@@ -32,7 +32,7 @@ We use **only the Go standard library** for HTTP serving. Specifically:
 - Handlers implement `http.Handler` directly
 - Middleware is composed manually with a small `chain` helper
 - Request ID, recovery, and compression are taken from the local
-  `larsartmann/httputil` package — a thin wrapper around stdlib
+  `x2v0/httputil` package — a thin wrapper around stdlib
 - Timeouts (`ReadHeaderTimeout`, `ReadTimeout`, `WriteTimeout`,
   `IdleTimeout`) are set on `http.Server` directly
 - Graceful shutdown is implemented via `http.Server.Shutdown` with a

@@ -4,8 +4,8 @@ import (
 	"context"
 	"testing"
 
-	"github.com/larsartmann/dynamic-markdown-site/internal/domain"
-	"github.com/larsartmann/dynamic-markdown-site/internal/test"
+	"github.com/x2v0/mdnote/internal/domain"
+	"github.com/x2v0/mdnote/internal/test"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"gocloud.dev/blob/memblob"

@@ -8,9 +8,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/larsartmann/dynamic-markdown-site/internal/cache"
-	"github.com/larsartmann/dynamic-markdown-site/internal/content"
-	"github.com/larsartmann/dynamic-markdown-site/internal/domain"
+	"github.com/x2v0/mdnote/internal/cache"
+	"github.com/x2v0/mdnote/internal/content"
+	"github.com/x2v0/mdnote/internal/domain"
 	httputil "github.com/larsartmann/httputil"
 )
 

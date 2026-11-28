@@ -4,8 +4,8 @@ import (
 	"net/http"
 
 	templ "github.com/a-h/templ"
-	"github.com/larsartmann/dynamic-markdown-site/internal/domain"
-	"github.com/larsartmann/dynamic-markdown-site/templates"
+	"github.com/x2v0/mdnote/internal/domain"
+	"github.com/x2v0/mdnote/templates"
 )
 
 func (s *Server) handle404(w http.ResponseWriter, r *http.Request) {

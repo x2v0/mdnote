@@ -79,7 +79,7 @@ export default defineConfig({
 				{
 					icon: "github",
 					label: "GitHub",
-					href: "https://github.com/LarsArtmann/dynamic-markdown-site",
+					href: "https://github.com/LarsArtmann/mdnote",
 				},
 			],
 			head: [

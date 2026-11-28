@@ -12,7 +12,7 @@ AUTHORS
 CHANGELOG.md
 
 # Build artifacts
-dynamic-markdown-site
+mdnote
 *.exe
 *.dll
 *.so

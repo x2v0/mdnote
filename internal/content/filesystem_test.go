@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/larsartmann/dynamic-markdown-site/internal/domain"
+	"github.com/x2v0/mdnote/internal/domain"
 )
 
 // writeTestFile creates a test markdown file with the given content.

@@ -44,7 +44,7 @@ This session's work: **updated all 5 outdated dependencies to latest**, **added 
 | YAML frontmatter parsing                               | ✅ Production | `internal/renderer/markdown.go:90-139`      |
 | TOC extraction from AST                                | ✅ Production | `internal/renderer/markdown.go:170+`        |
 | HTML caching (Otter, 1h TTL, stats)                    | ✅ Production | `internal/cache/html.go`                    |
-| File watching + live reload (SSE, 500ms debounce)      | ✅ Production | `cmd/dynamic-markdown-site/watcher.go`      |
+| File watching + live reload (SSE, 500ms debounce)      | ✅ Production | `cmd/mdnote/watcher.go`      |
 | Rate limiting (token bucket, per-IP)                   | ✅ Production | `internal/server/ratelimit.go`              |
 | Blob storage (S3, GCS, filesystem, memory)             | ✅ Production | `internal/content/blob.go`                  |
 | DI container (samber/do)                               | ✅ Production | `internal/container/container.go`           |
@@ -69,7 +69,7 @@ This session's work: **updated all 5 outdated dependencies to latest**, **added 
 | `internal/domain`           | **81.0%** | Good                                       |
 | `internal/content`          | **74.5%** | Adequate                                   |
 | `internal/container`        | **0.0%**  | ❌ Has test file but 0% effective coverage |
-| `cmd/dynamic-markdown-site` | **0.0%**  | ❌ No tests at all                         |
+| `cmd/mdnote` | **0.0%**  | ❌ No tests at all                         |
 
 ---
 
@@ -196,7 +196,7 @@ Key unstarted items: dark mode, autocomplete search, RSS/Atom feed, Redis cache,
 
 ### Testing
 
-7. **Test `cmd/dynamic-markdown-site`** — zero coverage on main entry point, signal handling, watcher lifecycle.
+7. **Test `cmd/mdnote`** — zero coverage on main entry point, signal handling, watcher lifecycle.
 
 8. **Fix container_test.go effectiveness** — has a test file but 0.0% coverage. Tests aren't exercising real code paths.
 
@@ -234,7 +234,7 @@ Key unstarted items: dark mode, autocomplete search, RSS/Atom feed, Redis cache,
 | 4  | **Fix flaky `TestRateLimiter_Concurrent`** — tolerance assertion           | High     | 15min  | Testing              |
 | 5  | **Adopt httputil.ETag()** — conditional GETs / 304 responses               | High     | 2h     | Performance          |
 | 6  | **Adopt go-error-family** — error classification at HTTP boundary          | High     | 4h     | Architecture         |
-| 7  | **Add tests for `cmd/dynamic-markdown-site`** — watcher, shutdown          | High     | 3h     | Testing              |
+| 7  | **Add tests for `cmd/mdnote`** — watcher, shutdown          | High     | 3h     | Testing              |
 | 8  | **Add integration tests** — HTTP→handler→repo→renderer pipeline            | High     | 4h     | Testing              |
 | 9  | **Reconcile TODO_LIST.md** — mark done items, remove stale                 | Medium   | 1h     | Documentation        |
 | 10 | **Remove yaml.v3** — use goldmark-meta frontmatter for draft detection     | Medium   | 1h     | Dependency Reduction |
@@ -294,9 +294,9 @@ internal/server/requestid_test.go | 110 +++----------
 | `github.com/alecthomas/chroma/v2`        | v2.23.1 → v2.26.1  | Direct — patch update                   |
 | `github.com/cockroachdb/errors`          | v1.12.0 → v1.13.0  | Direct — minor update                   |
 | `github.com/fsnotify/fsnotify`           | v1.9.0 → v1.10.1   | Direct — minor update                   |
-| `github.com/larsartmann/httputil`        | v0.0.0-\* → v0.2.0 | Direct — **breaking** (Middleware type) |
+| `github.com/x2v0/httputil`        | v0.0.0-\* → v0.2.0 | Direct — **breaking** (Middleware type) |
 | `gocloud.dev`                            | v0.40.0 → v0.46.0  | Direct — minor update                   |
-| `github.com/larsartmann/go-error-family` | v0.1.1 → v0.3.0    | Indirect (via httputil)                 |
+| `github.com/x2v0/go-error-family` | v0.1.1 → v0.3.0    | Indirect (via httputil)                 |
 | `github.com/getsentry/sentry-go`         | v0.44.1 → v0.46.0  | Indirect (via cockroachdb/errors)       |
 | `cloud.google.com/go/storage`            | v1.50.0 → v1.61.3  | Indirect (via gocloud.dev)              |
 | `google.golang.org/grpc`                 | v1.68.1 → v1.79.3  | Indirect (via gocloud.dev)              |

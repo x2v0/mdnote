@@ -27,7 +27,7 @@ Thumbs.db
 # Dependencies
 node_modules/
 # Build artifacts
-/dynamic-markdown-site
+/mdnote
 # Test coverage
 /coverage
 # Add pattern for Templ generated files

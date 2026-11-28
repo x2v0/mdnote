@@ -1,6 +1,6 @@
 # Library Integration Report — Dynamic Markdown Site
 
-**Generated:** 2026-05-13 | **Updated:** 2026-09-27 | **Codebase:** `github.com/larsartmann/dynamic-markdown-site`
+**Generated:** 2026-05-13 | **Updated:** 2026-09-27 | **Codebase:** `github.com/x2v0/mdnote`
 
 ---
 
@@ -14,8 +14,8 @@ Direct dependencies (17) at current pins:
 | a-h/templ                           | v0.3.1020 | Type-safe HTML templates             | CLI version must match go.mod (AGENTS.md gotcha #8)                                                         |
 | alecthomas/chroma/v2                | v2.27.0   | Syntax highlighting                  |                                                                                                             |
 | cockroachdb/errors                  | v1.14.0   | Error wrapping with stack traces     |                                                                                                             |
-| larsartmann/go-filewatcher/v2       | v2.3.0    | Dev-mode file watching               | Replaced raw fsnotify (2026-07-26); ignore filter matches ANY path component (AGENTS.md gotcha #16)         |
-| larsartmann/httputil                | v1.2.0    | Recovery/Compression/RequestID/Chain | Compression: gzip+deflate bundled; br/zstd wireable via WriterFactories (evaluated & declined, see ROADMAP) |
+| x2v0/go-filewatcher/v2       | v2.3.0    | Dev-mode file watching               | Replaced raw fsnotify (2026-07-26); ignore filter matches ANY path component (AGENTS.md gotcha #16)         |
+| x2v0/httputil                | v1.2.0    | Recovery/Compression/RequestID/Chain | Compression: gzip+deflate bundled; br/zstd wireable via WriterFactories (evaluated & declined, see ROADMAP) |
 | maypok86/otter/v2                   | v2.3.0    | HTML cache                           | Background goroutines: always Close()                                                                       |
 | samber/do/v2                        | v2.1.0    | Dependency injection                 | do.Invoke (error-returning) only; never MustInvoke                                                          |
 | samber/lo                           | v1.53.0   | Generic helpers                      |                                                                                                             |
@@ -41,7 +41,7 @@ All 5 outdated direct dependencies have been updated to latest:
 | alecthomas/chroma/v2 | v2.23.1   | v2.26.1 | Syntax highlighting                           |
 | cockroachdb/errors   | v1.12.0   | v1.13.0 | Error wrapping                                |
 | fsnotify/fsnotify    | v1.9.0    | v1.10.1 | File watcher                                  |
-| larsartmann/httputil | v0.0.0-\* | v0.2.0  | HTTP middleware (breaking: `Middleware` type) |
+| x2v0/httputil | v0.0.0-\* | v0.2.0  | HTTP middleware (breaking: `Middleware` type) |
 | gocloud.dev          | v0.40.0   | v0.46.0 | Blob storage                                  |
 
 ### Usage Depth Assessment
@@ -125,7 +125,7 @@ The project uses **17 direct dependencies** from the Go ecosystem (Gin, Goldmark
 
 ### 1. go-filewatcher
 
-**Current implementation:** `cmd/dynamic-markdown-site/watcher.go` uses raw `fsnotify` with:
+**Current implementation:** `cmd/mdnote/watcher.go` uses raw `fsnotify` with:
 
 - Manual recursive directory watching via `addDirectoriesRecursive()`
 - Custom `shouldTriggerRefresh()` filter for `.md`/`.markdown` extensions
@@ -143,7 +143,7 @@ The project uses **17 direct dependencies** from the Go ecosystem (Gin, Goldmark
 
 **Integration plan:**
 
-- Replace `cmd/dynamic-markdown-site/watcher.go` (~120 lines) with ~20 lines of go-filewatcher config
+- Replace `cmd/mdnote/watcher.go` (~120 lines) with ~20 lines of go-filewatcher config
 - Use `GlobalDebouncer` with 500ms delay to coalesce bulk events
 - Use `FilterOr(HasExt(".md"), HasExt(".markdown"))` for file type filtering
 - Keep existing `repo.Refresh()` + `liveReload.Notify()` as the handler
@@ -294,7 +294,7 @@ The project uses **17 direct dependencies** from the Go ecosystem (Gin, Goldmark
 | Graceful shutdown  | Already implemented via signal.NotifyContext                     |
 | Output formats     | N/A — this is a web server, not a CLI tool                       |
 
-**When to reconsider:** If the project adds subcommands (e.g., `dynamic-markdown-site serve`, `dynamic-markdown-site migrate`, `dynamic-markdown-site validate`), cmdguard would eliminate significant boilerplate.
+**When to reconsider:** If the project adds subcommands (e.g., `mdnote serve`, `mdnote migrate`, `mdnote validate`), cmdguard would eliminate significant boilerplate.
 
 **Effort if adopted:** ~8 hours for full migration. Not justified for current scope.
 

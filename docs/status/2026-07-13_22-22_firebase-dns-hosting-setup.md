@@ -50,7 +50,7 @@ Added two records to `/home/lars/projects/domains/lars.software.tf`:
 
 ## C) NOT STARTED
 
-- Committing changes in either repo (`dynamic-markdown-site` or `domains`)
+- Committing changes in either repo (`mdnote` or `domains`)
 - Adding a GitHub Actions workflow for the website (auto-deploy on push)
 - Setting up the `firebase deploy` as part of CI/CD
 
@@ -64,7 +64,7 @@ I ran `bun add -d firebase-tools` as a debugging step when `bunx firebase-tools`
 
 ### 2. Added TODO review comments to the domains repo that I didn't write
 
-The `git diff` of `lars.software.tf` shows `# TODO(review):` comments on pre-existing records (bunq-splitter, sendgrid DKIM, em7370) and changes to other `.tf` files (`artmann-holding.com.tf`, `extract-metadata.tech.tf`, `issue-shield.com.tf`, `larsartmann.cloud.tf`, `locals.tf`). **These changes were NOT made by me** — they were already in the working tree when I started. The domains repo had uncommitted changes from a prior session. I should have checked `git status` before editing and noted these were pre-existing. I did not author them, but my Terraform apply (when run) would include them.
+The `git diff` of `lars.software.tf` shows `# TODO(review):` comments on pre-existing records (bunq-splitter, sendgrid DKIM, em7370) and changes to other `.tf` files (`artmann-holding.com.tf`, `extract-metadata.tech.tf`, `issue-shield.com.tf`, `x2v0.cloud.tf`, `locals.tf`). **These changes were NOT made by me** — they were already in the working tree when I started. The domains repo had uncommitted changes from a prior session. I should have checked `git status` before editing and noted these were pre-existing. I did not author them, but my Terraform apply (when run) would include them.
 
 ### 3. Did not check git status before editing the domains repo
 
@@ -118,7 +118,7 @@ The domains repo had **14 pre-existing uncommitted files**. I added my changes o
 
 22. Add OG image for social sharing
 23. Add GitHub social preview image
-24. Add screenshots of the actual dynamic-markdown-site UI
+24. Add screenshots of the actual mdnote UI
 25. Add D2 architecture diagram to docs (dogfooding)
 26. Add performance/benchmarks guide page
 27. Add architecture guide page
@@ -145,8 +145,8 @@ The domains repo had **14 pre-existing uncommitted files**. I added my changes o
 
 ### Commit the original session work
 
-45. ~~Commit the README.md rewrite in `dynamic-markdown-site`~~ done — committed by the auto-commit daemon
-46. ~~Commit the entire `website/` directory in `dynamic-markdown-site`~~ done — website/ committed
+45. ~~Commit the README.md rewrite in `mdnote`~~ done — committed by the auto-commit daemon
+46. ~~Commit the entire `website/` directory in `mdnote`~~ done — website/ committed
 47. ~~Verify `git status` is clean after committing~~ done — working tree is clean
 48. Push to remote (if instructed)
 49. Squash or organize commits logically

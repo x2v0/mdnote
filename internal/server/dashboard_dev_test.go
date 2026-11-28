@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/larsartmann/dynamic-markdown-site/internal/content"
+	"github.com/x2v0/mdnote/internal/content"
 )
 
 // TestHealthDashboardMountsUnderDebugPrefixInDevBuilds pins the M8 spike:

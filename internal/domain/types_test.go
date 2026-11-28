@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/larsartmann/dynamic-markdown-site/internal/domain"
+	"github.com/x2v0/mdnote/internal/domain"
 )
 
 func assertTitle(t *testing.T, gotTitle, wantTitle, constructor string) {

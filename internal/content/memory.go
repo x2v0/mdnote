@@ -5,7 +5,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/larsartmann/dynamic-markdown-site/internal/domain"
+	"github.com/x2v0/mdnote/internal/domain"
 )
 
 // InMemoryRepository is a Repository implementation useful for testing.

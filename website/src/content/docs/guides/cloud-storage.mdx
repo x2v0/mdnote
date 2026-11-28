@@ -10,15 +10,15 @@ Dynamic Markdown Site uses [gocloud.dev](https://gocloud.dev) for portable blob 
 ## Filesystem (Default)
 
 ```bash
-dynamic-markdown-site -root ./docs
+mdnote -root ./docs
 # Or explicitly:
-dynamic-markdown-site -storage-url file:///absolute/path/to/docs
+mdnote -storage-url file:///absolute/path/to/docs
 ```
 
 ## Amazon S3
 
 ```bash
-dynamic-markdown-site -storage-url s3://my-bucket/docs
+mdnote -storage-url s3://my-bucket/docs
 ```
 
 ### Authentication
@@ -32,7 +32,7 @@ Uses the standard AWS SDK credential chain:
 ```bash
 export AWS_ACCESS_KEY_ID=AKIA...
 export AWS_SECRET_ACCESS_KEY=...
-dynamic-markdown-site -storage-url s3://my-bucket/docs
+mdnote -storage-url s3://my-bucket/docs
 ```
 
 ### Region
@@ -40,13 +40,13 @@ dynamic-markdown-site -storage-url s3://my-bucket/docs
 Set `AWS_REGION` or `AWS_DEFAULT_REGION`:
 
 ```bash
-AWS_REGION=eu-west-1 dynamic-markdown-site -storage-url s3://my-bucket/docs
+AWS_REGION=eu-west-1 mdnote -storage-url s3://my-bucket/docs
 ```
 
 ## Google Cloud Storage
 
 ```bash
-dynamic-markdown-site -storage-url gs://my-bucket/docs
+mdnote -storage-url gs://my-bucket/docs
 ```
 
 ### Authentication
@@ -55,13 +55,13 @@ Uses `GOOGLE_APPLICATION_CREDENTIALS` for a service account key, or the metadata
 
 ```bash
 export GOOGLE_APPLICATION_CREDENTIALS=/path/to/key.json
-dynamic-markdown-site -storage-url gs://my-bucket/docs
+mdnote -storage-url gs://my-bucket/docs
 ```
 
 ## Azure Blob Storage
 
 ```bash
-dynamic-markdown-site -storage-url azblob://my-container/docs
+mdnote -storage-url azblob://my-container/docs
 ```
 
 Set `AZURE_STORAGE_ACCOUNT` and `AZURE_STORAGE_KEY` (or a SAS token).
@@ -69,7 +69,7 @@ Set `AZURE_STORAGE_ACCOUNT` and `AZURE_STORAGE_KEY` (or a SAS token).
 ## In-Memory (Testing)
 
 ```bash
-dynamic-markdown-site -storage-url mem://
+mdnote -storage-url mem://
 ```
 
 Useful for smoke testing the binary without any files.

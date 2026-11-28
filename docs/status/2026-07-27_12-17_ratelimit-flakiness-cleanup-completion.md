@@ -13,7 +13,7 @@ A CI paste showed:
 ```
 --- FAIL: TestRateLimiter_Concurrent (0.01s)
     ratelimit_test.go:99: expected 100 allowed requests, got 101
-FAIL    github.com/larsartmann/dynamic-markdown-site/internal/server
+FAIL    github.com/x2v0/mdnote/internal/server
 ```
 
 Plus an untracked status doc from a previous session (`docs/status/2026-07-27_11-52_flaky-ratelimit-test-fix.md`) that had already diagnosed the root cause and applied a `time.Second`→`time.Hour` fix in commit `adf75ce`, but explicitly listed remaining cleanup it did NOT do.

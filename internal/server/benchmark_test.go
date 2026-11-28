@@ -8,10 +8,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/larsartmann/dynamic-markdown-site/internal/cache"
-	"github.com/larsartmann/dynamic-markdown-site/internal/content"
-	"github.com/larsartmann/dynamic-markdown-site/internal/domain"
-	"github.com/larsartmann/dynamic-markdown-site/internal/renderer"
+	"github.com/x2v0/mdnote/internal/cache"
+	"github.com/x2v0/mdnote/internal/content"
+	"github.com/x2v0/mdnote/internal/domain"
+	"github.com/x2v0/mdnote/internal/renderer"
 )
 
 func newBenchmarkHandler(b *testing.B) http.Handler {

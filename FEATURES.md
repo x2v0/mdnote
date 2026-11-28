@@ -124,7 +124,7 @@ When a path is not found:
 
 Dev mode (`-dev` flag) enables:
 
-- **File watching** via [go-filewatcher/v2](https://github.com/larsartmann/go-filewatcher) — monitors all `.md`/`.markdown` files recursively, skips content-excluded directories, and shuts down cleanly via context cancellation
+- **File watching** via [go-filewatcher/v2](https://github.com/x2v0/go-filewatcher) — monitors all `.md`/`.markdown` files recursively, skips content-excluded directories, and shuts down cleanly via context cancellation
 - **500ms debounce** — batches rapid changes
 - **SSE endpoint** (`/api/live-reload`) — browser receives reload events; compiled into `-tags dev` builds only (absent from production binaries)
 - **Stream hardening** — 15s heartbeat comments keep proxies from reaping idle streams, and a 64-client cap returns an actionable 503 on overflow (dev-build internals, not config)
@@ -275,8 +275,8 @@ Single-stage distroless build:
 - **Non-root**: runs as UID 65532 (`nonroot` user)
 
 ```bash
-docker build -t dynamic-markdown-site .
-docker run -p 8080:8080 -v ./content:/content:ro dynamic-markdown-site
+docker build -t mdnote .
+docker run -p 8080:8080 -v ./content:/content:ro mdnote
 ```
 
 ### CI Pipeline

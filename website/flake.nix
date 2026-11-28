@@ -1,5 +1,5 @@
 {
-  description = "dynamic-markdown-site website — Astro + Starlight";
+  description = "mdnote website — Astro + Starlight";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";

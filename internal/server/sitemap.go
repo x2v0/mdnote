@@ -5,7 +5,7 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/larsartmann/dynamic-markdown-site/internal/domain"
+	"github.com/x2v0/mdnote/internal/domain"
 )
 
 type SitemapEntry struct {

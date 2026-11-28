@@ -1,5 +1,5 @@
 {
-  "name": "dynamic-markdown-site-website",
+  "name": "mdnote-website",
   "version": "1.0.0",
   "private": true,
   "description": "Website and documentation for Dynamic Markdown Site \u2014 a Go server that turns markdown into a navigable website",
@@ -17,12 +17,12 @@
     "wiki"
   ],
   "homepage": "https://dynamicmarkdown.lars.software",
-  "bugs": "https://github.com/LarsArtmann/dynamic-markdown-site/issues",
+  "bugs": "https://github.com/LarsArtmann/mdnote/issues",
   "license": "UNLICENSED",
-  "author": "LarsArtmann <lars@larsartmann.com> (https://larsartmann.com/)",
+  "author": "LarsArtmann <lars@x2v0.com> (https://x2v0.com/)",
   "repository": {
     "type": "git",
-    "url": "https://github.com/LarsArtmann/dynamic-markdown-site.git",
+    "url": "https://github.com/LarsArtmann/mdnote.git",
     "directory": "website"
   },
   "type": "module",

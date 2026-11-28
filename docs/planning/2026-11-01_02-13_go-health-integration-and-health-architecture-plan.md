@@ -5,7 +5,7 @@
 | Date       | 2026-11-01 02:13                                                                                                                                                                                                             |
 | Basis      | Session review + fixes (docs/status/2026-11-01_01-30, _01-56), user decisions Q1–Q3, TODO_LIST.md, ROADMAP.md, prior plan 2026-09-27                                                                                         |
 | Method     | Pareto breakdown (1% → 4% → 20% → 100%), medium tasks 30–100 min, fine tasks ≤12 min, all sorted by impact/effort/customer-value                                                                                             |
-| North star | **Do not reinvent health checking.** `github.com/larsartmann/go-health` is a purpose-built Kubernetes probe SDK for samber/do v2 containers — the exact gap this project hand-rolled. Integrate it; delete our ad-hoc layer. |
+| North star | **Do not reinvent health checking.** `github.com/x2v0/go-health` is a purpose-built Kubernetes probe SDK for samber/do v2 containers — the exact gap this project hand-rolled. Integrate it; delete our ad-hoc layer. |
 
 ---
 
@@ -74,7 +74,7 @@ All medium tasks decomposed. Sorted globally by execution order within dependenc
 | ID  | Parent | Task                                                                                                                          | Est |
 | --- | ------ | ----------------------------------------------------------------------------------------------------------------------------- | --- |
 | F1  | M1     | Read go-health FEATURES.md/TODO_LIST.md for maturity caveats before pinning                                                   | 10m |
-| F2  | M1     | `go get github.com/larsartmann/go-health@v0.8.1` + `go mod tidy`                                                              | 10m |
+| F2  | M1     | `go get github.com/x2v0/go-health@v0.8.1` + `go mod tidy`                                                              | 10m |
 | F3  | M1     | Repair nix `vendorHash` (`buildflow -s nix-hash-fix`), then `nix flake check --impure` (gotcha 18)                            | 30m |
 | F4  | M1     | Add `probe := health.New(injector, WithCriticalServices("repository"), WithVersion(...))` in `container.New`                  | 12m |
 | F5  | M1     | Expose probe via container accessor; `probe.Start(ctx)` in main; `probe.Shutdown()` in `shutdownServices`                     | 12m |
@@ -100,7 +100,7 @@ All medium tasks decomposed. Sorted globally by execution order within dependenc
 | F20 | M4     | Split `livereload.go` → `livereload_dev.go` (real) + `livereload_prod.go` (stub: nil hub, no-op Close)           | 30m |
 | F21 | M4     | Nil-safe `Server.LiveReload()` + route registration only in dev build                                            | 12m |
 | F22 | M4     | Tests: run server tests with `-tags dev` too; add CI matrix leg                                                  | 12m |
-| F23 | M4     | AGENTS.md Essential Commands: `go run -tags dev ./cmd/dynamic-markdown-site -dev -root ./content`                | 12m |
+| F23 | M4     | AGENTS.md Essential Commands: `go run -tags dev ./cmd/mdnote -dev -root ./content`                | 12m |
 | F24 | M4     | Verify release paths build **without** the tag: Dockerfile, goreleaser, nix flake                                | 12m |
 | F25 | M5     | CHANGELOG: 503 readiness, warn/200 degradation, new routes, live-reload compiled out                             | 12m |
 | F26 | M5     | Website docs: health endpoints table + semantics                                                                 | 30m |

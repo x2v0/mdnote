@@ -13,7 +13,7 @@ export const steps: StepCard[] = [
 		stepColor: "accent",
 		title: "Run the Binary",
 		desc: "Point the server at your files or cloud bucket. No config file, no build step.",
-		code: "dynamic-markdown-site -root ./docs",
+		code: "mdnote -root ./docs",
 	},
 	{
 		step: "3",
@@ -27,7 +27,7 @@ export const steps: StepCard[] = [
 		stepColor: "amber",
 		title: "Edit & Reload",
 		desc: "Dev mode watches files and live-reloads the browser via SSE. 500ms debounce.",
-		code: "dynamic-markdown-site -dev -root ./docs",
+		code: "mdnote -dev -root ./docs",
 	},
 ];
 

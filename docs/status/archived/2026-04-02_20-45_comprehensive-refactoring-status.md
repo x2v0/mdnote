@@ -235,7 +235,7 @@ Lint status: NOT RUN
 
 | File                                   | Change                                                | Lines   |
 | -------------------------------------- | ----------------------------------------------------- | ------- |
-| `cmd/dynamic-markdown-site/watcher.go` | Use `content.ShouldSkipDir`, `content.IsMarkdownFile` | -13/+6  |
+| `cmd/mdnote/watcher.go` | Use `content.ShouldSkipDir`, `content.IsMarkdownFile` | -13/+6  |
 | `internal/content/blob.go`             | Add `var _ Repository = (*BlobRepository)(nil)`       | +2      |
 | `internal/content/filesystem.go`       | Add `var _ Repository = (*FileSystemRepository)(nil)` | +2      |
 | `internal/content/memory.go`           | Add `var _ Repository = (*InMemoryRepository)(nil)`   | +2      |

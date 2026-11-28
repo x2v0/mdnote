@@ -23,7 +23,7 @@
 - Renamed `format: zip` to `formats: ["zip"]` (per GoReleaser v2.6+ schema, `format_overrides[].format` is now `formats` and accepts a list).
 - Migrated `brews:` block to `homebrew_casks:` (fully deprecated since v2.16):
   - `directory: Formula` → `directory: Casks` (cask must live in `Casks/`).
-  - `install: bin.install "..."` → `binaries: [dynamic-markdown-site]` (auto-installed from archive).
+  - `install: bin.install "..."` → `binaries: [mdnote]` (auto-installed from archive).
   - `test: system "#{bin}/... --version"` → `caveats: "Verify the installation by running..."` (no cask equivalent for inline test blocks; the test information is preserved as a user-facing note).
   - The tap repo (`LarsArtmann/homebrew-tap`) currently has no Formula or Cask content, so no `tap_migrations.json` is required.
 
@@ -105,9 +105,9 @@ Several gotchas (e.g. #8 Templ Version Mismatch, #9 SSE Handler) reference behav
 
 Examples: `Fix unused parameter warnings in container.go` (already `[x]`), `Remove dead addError method from treeStats` (struct doesn't exist). Either delete or move to a separate "removed during cleanup" section.
 
-### e.6) The `brews → homebrew_casks` migration was done at the config level but the user-facing `release:` footer still says `brew install dynamic-markdown-site`
+### e.6) The `brews → homebrew_casks` migration was done at the config level but the user-facing `release:` footer still says `brew install mdnote`
 
-The `release:` block in `.goreleaser.yaml:168-171` documents the install command as `brew install dynamic-markdown-site`. For casks the canonical install is `brew install --cask dynamic-markdown-site`. Minor but worth fixing for accuracy.
+The `release:` block in `.goreleaser.yaml:168-171` documents the install command as `brew install mdnote`. For casks the canonical install is `brew install --cask mdnote`. Minor but worth fixing for accuracy.
 
 ---
 
@@ -119,7 +119,7 @@ Ranked by impact / effort ratio (Pareto: top 5 = 80% of value).
 | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------- | ------ | ---------------------------------------------------------------------- |
 | ~~1~~  | ~~Fix `nix flake check` `vendorHash` mismatch~~ done at `f4c0f4d`                                                                                                              | ~~🔴 High~~ | ~~M~~  | ~~Unblocks `nix run .#test`, `.#lint`, `.#build`.~~                    |
 | 2      | Add `goreleaser check` to `.github/workflows/release.yml`                                                                                                                      | 🔴 High     | XS     | Prevents deprecation drift; this session just fixed one.               |
-| ~~3~~  | ~~Update `release:` footer to `brew install --cask dynamic-markdown-site`~~ done — .goreleaser.yaml:171 says brew install --cask                                               | ~~🟡 Med~~  | ~~XS~~ | ~~Documents the new cask install path.~~                               |
+| ~~3~~  | ~~Update `release:` footer to `brew install --cask mdnote`~~ done — .goreleaser.yaml:171 says brew install --cask                                               | ~~🟡 Med~~  | ~~XS~~ | ~~Documents the new cask install path.~~                               |
 | ~~4~~  | ~~Add `--cask` to the install instructions in `README.md`~~ done — moot: README has no brew install section                                                                    | ~~🟡 Med~~  | ~~XS~~ | ~~Same as #3 but for the public README.~~                              |
 | 5      | Move from `proxied` to `direct` Go modules in `flake.nix` (or pin a specific mirror commit)                                                                                    | 🟡 Med      | S      | Stops the recurring hash drift.                                        |
 | ~~6~~  | ~~Implement rate limiting on `/search` (TODO_LIST item)~~ **NOT-DO/DUPLICATE — canonical entry lives in TODO_LIST.md (still open there).**                                     | ~~🟡 Med~~  | ~~S~~  | ~~One IP flooding `/search?q=…` can hammer the search index.~~         |
