@@ -30,11 +30,11 @@ Point it at a folder of `.md` files (or an S3/GCS bucket) and get a fully functi
 ## Quick Start
 
 ```bash
-git clone https://github.com/LarsArtmann/dynamic-markdown-site
-cd dynamic-markdown-site
+git clone https://github.com/x2v0/mdnote
+cd mdnote
 
 # Run in development mode (live reload, no caching)
-go run ./cmd/dynamic-markdown-site -dev -root ./content
+go run ./cmd/mdnote -dev -root ./content
 ```
 
 Open [http://localhost:8080](http://localhost:8080) — your markdown files are now a website.
