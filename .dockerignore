@@ -1,0 +1,123 @@
+# Git
+.git
+.gitignore
+.gitattributes
+
+# Documentation
+docs/
+*.md
+!README.md
+LICENSE
+AUTHORS
+CHANGELOG.md
+
+# Build artifacts
+dynamic-markdown-site
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Test artifacts
+*_test.go
+.testCoverage.txt
+coverage.out
+coverage.html
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# CI/CD
+.github/
+.goreleaser.yml
+.golangci.yml
+
+# Dependency directories (handled by go mod)
+vendor/
+
+# Temporary files
+*.log
+*.tmp
+tmp/
+temp/
+
+# Local content (mounted at runtime)
+content/
+*.local
+
+# Environment files
+.env
+.env.*
+
+# Ignore the Dockerfile itself
+Dockerfile
+.dockerignore
+
+# Justfile (build commands not needed in image)
+justfile
+
+# >>> buildflow-managed (.dockerignore) >>>
+# Auto-managed by buildflow. Edit outside these markers; this block is regenerated on `buildflow --fix`.
+
+## Secrets and environment
+.env.local
+.env.*.local
+*.pem
+*.key
+
+## Ci cd
+.gitlab-ci.yml
+
+## Operating systems
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+
+## Logs and temporaries
+*.temp
+
+## Buildflow artifacts
+audit-log.*
+workflow-audit-log.*
+.buildflow-workflow-baseline.json
+
+## Test artifacts
+*.test
+*.out
+*.html
+
+## Go
+*.test
+*.out
+go.work
+go.work.sum
+
+## Nix
+result
+result-*
+.envrc
+.direnv/
+
+## Javascript and typescript
+node_modules/
+dist/
+build/
+*.tsbuildinfo
+.next/
+.nuxt/
+.docusaurus/
+.eslintcache
+.cache/
+.parcel-cache/
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+# <<< buildflow-managed (.dockerignore) <<<

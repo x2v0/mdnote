@@ -1,0 +1,21 @@
+# BuildFlow Configuration
+# See: https://github.com/larsartmann/buildflow
+# Test files are intentionally larger for comprehensive testing.
+max_file_size: 600
+
+# Test files are excluded from the file-size check.
+exclude:
+  - "*_test.go"
+
+auto_fix: true
+
+# pnpm-audit UNSKIPPED 2026-10-07: the audit now runs in the lockfile's
+# directory (lockfileDir, issue #19's fix), so the Astro project in
+# website/ audits against its own pnpm-lock.yaml — no tool_paths needed.
+#
+# license-check (go-licenses) cannot run against this repo: GOEXPERIMENT=jsonv2
+# (encoding/json/v2 imports) plus the downloaded go 1.27 toolchain make
+# go-licenses abort with "Package ... does not have module info" on std
+# packages (upstream google/go-licenses#128). Re-enable when upstream supports
+# the experiment.
+skip_steps:
