@@ -234,7 +234,6 @@ GitHub Actions runs three workflows:
 
 ```bash
 # Enter the Nix dev shell (Go, golangci-lint, gopls, templ)
-NIXPKGS_ALLOW_UNFREE=1 nix develop --impure
 
 # Or use Go directly
 go mod tidy

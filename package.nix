@@ -51,7 +51,7 @@ in
 
   meta = with lib; {
     description = "Blazing-fast markdown site generator with live reload";
-    homepage = "https://github.com/LarsArtmann/mdnote";
+    homepage = "https://github.com/x2v0/mdnote";
     license = licenses.unfree;
     mainProgram = pname;
   };

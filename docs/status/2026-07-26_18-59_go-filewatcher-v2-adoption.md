@@ -1,7 +1,7 @@
 # Status Report: go-filewatcher/v2 Adoption
 
 **Date:** 2026-07-26 18:59 CEST
-**Session:** Adopt `github.com/x2v0/go-filewatcher/v2` to replace manual fsnotify file-watching code
+**Session:** Adopt `github.com/larsartmann/go-filewatcher/v2` to replace manual fsnotify file-watching code
 
 ---
 
@@ -17,11 +17,11 @@ Replaced 181 lines of hand-rolled fsnotify boilerplate (recursive directory walk
 
 2. **Context threading** — `main.go` now creates the SIGINT/SIGTERM context once in `run()` and passes it to both `startFileWatcher(ctx, ...)` and `serveHTTP(ctx, ...)`. The file watcher now shuts down cleanly on signal instead of running until process exit. Previously `serveHTTP` created its own context locally.
 
-3. **Dependency added** — `github.com/x2v0/go-filewatcher/v2 v2.2.1` added as direct dependency. `github.com/fsnotify/fsnotify v1.10.1` demoted to indirect (still required transitively by go-filewatcher).
+3. **Dependency added** — `github.com/larsartmann/go-filewatcher/v2 v2.2.1` added as direct dependency. `github.com/fsnotify/fsnotify v1.10.1` demoted to indirect (still required transitively by go-filewatcher).
 
 4. **Pre-existing build break fixed** — `httputil` was pinned at v0.6.0, which imports `encoding/json/v2` in `health.go` (requires `GOEXPERIMENT=jsonv2` or Go 1.27+). Downgraded to `v0.5.0` which uses stable `encoding/json`. This was blocking `go build ./...` before my changes too.
 
-5. **Lint config updated** — `.golangci.yml`: replaced `github.com/fsnotify/fsnotify` with `github.com/x2v0/go-filewatcher/v2` in depguard allow list. Removed 3 now-unnecessary lint exclusions for `watcher.go` (cyclop, gocognit, nestif) since the new code is simple enough not to trigger them.
+5. **Lint config updated** — `.golangci.yml`: replaced `github.com/fsnotify/fsnotify` with `github.com/larsartmann/go-filewatcher/v2` in depguard allow list. Removed 3 now-unnecessary lint exclusions for `watcher.go` (cyclop, gocognit, nestif) since the new code is simple enough not to trigger them.
 
 6. **Nix vendorHash updated** — `flake.nix` vendorHash updated from `sha256-yGS+...` to `sha256-bOGv...`. `nix build . --impure` succeeds.
 

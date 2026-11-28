@@ -79,7 +79,7 @@ export default defineConfig({
 				{
 					icon: "github",
 					label: "GitHub",
-					href: "https://github.com/LarsArtmann/mdnote",
+					href: "https://github.com/x2v0/mdnote",
 				},
 			],
 			head: [

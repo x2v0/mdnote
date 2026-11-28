@@ -17,12 +17,12 @@
     "wiki"
   ],
   "homepage": "https://dynamicmarkdown.lars.software",
-  "bugs": "https://github.com/LarsArtmann/mdnote/issues",
+  "bugs": "https://github.com/x2v0/mdnote/issues",
   "license": "UNLICENSED",
   "author": "LarsArtmann <lars@x2v0.com> (https://x2v0.com/)",
   "repository": {
     "type": "git",
-    "url": "https://github.com/LarsArtmann/mdnote.git",
+    "url": "https://github.com/x2v0/mdnote.git",
     "directory": "website"
   },
   "type": "module",

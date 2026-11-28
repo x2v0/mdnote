@@ -250,7 +250,7 @@ urlPath, err := domain.NewURLPath(filepath)
 
 ### 2. File Watching
 
-File watcher only runs in dev mode (`-dev` flag). It uses `github.com/x2v0/go-filewatcher/v2` for recursive watching with extension filtering (`.md`, `.markdown`), directory ignoring (`content.SkipDirs`), and 500ms global debounce. The watcher receives the SIGINT/SIGTERM context and exits cleanly on shutdown.
+File watcher only runs in dev mode (`-dev` flag). It uses `github.com/larsartmann/go-filewatcher/v2` for recursive watching with extension filtering (`.md`, `.markdown`), directory ignoring (`content.SkipDirs`), and 500ms global debounce. The watcher receives the SIGINT/SIGTERM context and exits cleanly on shutdown.
 
 ### 3. Cache Behavior
 

@@ -13,7 +13,7 @@ consume as JSON. Humans watching a dev server had no equivalent: verdicts are
 visible only by curling `/readyz`.
 
 The workspace maintains
-[go-health-dashboard](https://github.com/x2v0/go-health-dashboard) —
+[go-health-dashboard](https://github.com/larsartmann/go-health-dashboard) —
 a templ + Datastar + SSE dashboard that renders go-health probes in real
 time. It ships in two shapes:
 

@@ -21,5 +21,5 @@ body:
     attributes:
       label: Checklist
       options:
-        - label: I checked [ROADMAP.md](https://github.com/LarsArtmann/mdnote/blob/master/ROADMAP.md) for existing plans
+        - label: I checked [ROADMAP.md](https://github.com/x2v0/mdnote/blob/main/ROADMAP.md) for existing plans
           required: true
