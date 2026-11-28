@@ -1,4 +1,4 @@
-# Dynamic Markdown Site
+## Dynamic Markdown Site
 
 <!-- Last updated: 2026-11-27 -->
 
