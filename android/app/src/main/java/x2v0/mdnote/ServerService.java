@@ -127,26 +127,26 @@ public class ServerService extends Service {
                 );
                 Log.i(TAG, "starting with content dir=" + contentDir);
             }
-            pb.redirectErrorStream(true);
-            process = pb.start();
-            Log.i(TAG, "server started pid=" + process.pid());
-            final Process p = process;
-            logThread = new Thread(() -> {
-                StringBuilder sb = new StringBuilder();
-                try (java.io.BufferedReader r = new java.io.BufferedReader(
-                        new java.io.InputStreamReader(p.getInputStream()))) {
-                    String line;
-                    while ((line = r.readLine()) != null) {
-                        sb.append(line).append('\n');
-                        if (sb.length() > 8192) sb.delete(0, sb.length() - 8192);
-                        lastLog = sb.toString();
-                    }
-                } catch (Exception e) {
-                    Log.w(TAG, "log reader ended", e);
-                }
-            }, "srv-log");
-            logThread.setDaemon(true);
-            logThread.start();
+			pb.redirectErrorStream(true);
+			process = pb.start();
+			Log.i(TAG, "server started pid=" + process.pid());
+			final Process p = process;
+			logThread = new Thread(() -> {
+				StringBuilder sb = new StringBuilder();
+				try (java.io.BufferedReader r = new java.io.BufferedReader(
+						new java.io.InputStreamReader(p.getInputStream()))) {
+					String line;
+					while ((line = r.readLine()) != null) {
+						sb.append(line).append('\n');
+						if (sb.length() > 16384) sb.delete(0, sb.length() - 16384);
+						lastLog = sb.toString();
+						}
+				} catch (Exception e) {
+					Log.w(TAG, "log reader ended", e);
+				}
+			}, "srv-log");
+			logThread.setDaemon(true);
+			logThread.start();
         } catch (Exception e) {
             Log.e(TAG, "failed to start server", e);
         }
@@ -166,8 +166,16 @@ public class ServerService extends Service {
             logThread = null;
         }
         if (process != null) {
-            process.destroy();
-            process = null;
+			process.destroy();
+			try {
+				if (!process.waitFor(2, java.util.concurrent.TimeUnit.SECONDS)) {
+					process.destroyForcibly();
+					process.waitFor(2, java.util.concurrent.TimeUnit.SECONDS);
+				}
+			} catch (InterruptedException ie) {
+				Thread.currentThread().interrupt();
+			}
+			process = null;
         }
         lastLog = "";
     }
@@ -191,17 +199,28 @@ public class ServerService extends Service {
                         while ((n = in.read(buf)) > 0) os.write(buf, 0, n);
                     }
                 }
-            }
-        } catch (Exception e) {
+            	}
+            } catch (Exception e) {
             Log.e(TAG, "extractAssets failed", e);
-        }
-    }
+            }
+            }
 
     // ---------- SAF bridge ----------
 
     private void startSafServer() throws IOException {
         if (safServer != null) return;
-        safServer = new LocalServerSocket(SOCKET_NAME);
+		try {
+			safServer = new LocalServerSocket(SOCKET_NAME);
+		} catch (java.io.IOException first) {
+			Log.w(TAG, "SAF socket bind failed, retrying in 300ms", first);
+			try {
+				Thread.sleep(300);
+			} catch (InterruptedException ie) {
+				Thread.currentThread().interrupt();
+				throw new java.io.IOException("interrupted while waiting for SAF socket", ie);
+			}
+			safServer = new LocalServerSocket(SOCKET_NAME);
+		}
         safThread = new Thread(() -> {
             while (!Thread.currentThread().isInterrupted()) {
                 try {
@@ -230,7 +249,7 @@ public class ServerService extends Service {
                 return;
             }
             String op = parts[0];
-            String rel = parts[1];
+            String rel = parts.length >= 2 ? parts[1] : "";
             Uri tree = Uri.parse(currentTree);
             switch (op) {
                 case "LIST":

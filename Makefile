@@ -36,6 +36,8 @@ build:
 	CGO_ENABLED=$(CGO) GOOS=$(TARGET_OS) GOARCH=$(TARGET_ARCH) \
 		$(GO_BUILD) -o $(BIN) ./cmd/mdnote
 	@ls -lh $(BIN)
+	@command -v llvm-strip >/dev/null 2>&1 && llvm-strip --strip-unneeded $(BIN) || true
+	@ls -lh $(BIN)  # after strip
 
 full:
 	@mkdir -p $(DIST)
@@ -45,6 +47,7 @@ full:
 so: build
 	@mkdir -p $(JNILIBS)
 	cp $(BIN) $(SO)
+	@command -v llvm-strip >/dev/null 2>&1 && llvm-strip --strip-unneeded $(SO) || true
 	@ls -lh $(SO)
 
 apk: so

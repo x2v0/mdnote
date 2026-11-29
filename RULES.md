@@ -66,3 +66,30 @@ PYEOF
 
 Правило распространяется на: `RESURECT.md`, `GOALS.md`, `RULES.md`, любые README и текстовые артефакты.
 
+
+## #14 — Небольшие файлы: `cat` целиком
+
+Для небольших файлов (`.java`, `.go`, `.xml`, `.yaml`, `Makefile`, `*.md` до ~500 строк)
+читать файл **целиком** через `cat` или построчный `python3`-вывод, а **не** по частям
+(`sed -n '100,150p'`, `grep`).
+
+Причина: при правках через несколько шагов файл накапливает осиротевшие `try`/`catch`/`}`,
+и чтение по частям **скрывает** такие ошибки. Целиком прочитанный файл показывает
+всю структуру сразу, и патч делается **за один проход** (правило #5: один шаг — один вывод).
+
+Шаблон для `.java`/`.go`/`.xml`:
+
+```bash
+cd <dir> && python3 - << 'PYEOF'
+import io
+with io.open("FILE.java", "r", encoding="utf-8") as f:
+    for i, line in enumerate(f, 1):
+        print(f"{i:4d}: {line}", end="")
+PYEOF
+```
+
+Для `Makefile`, `wta.yaml`, `*.md` — обычный `cat FILE` допустим (если файл до ~200 строк).
+
+Правило распространяется на все файлы, которые **патчатся больше одного раза** подряд:
+`ServerService.java`, `MainActivity.java`, `bucket.go`, `client.go`, `register.go`,
+`drivers_*.go`, `AndroidManifest.xml`, `Makefile`.

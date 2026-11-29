@@ -39,6 +39,13 @@ public class MainActivity extends Activity {
         s.setAllowContentAccess(false);
         webView.setWebViewClient(new WebViewClient());
 
+        TextView logsBtn = new TextView(this);
+        logsBtn.setText("\uD83E\uDEB5 Logs");
+        logsBtn.setTextColor(Color.WHITE);
+        logsBtn.setTextSize(14f);
+        logsBtn.setPadding(28, 18, 28, 18);
+        logsBtn.setBackgroundColor(Color.parseColor("#88000000"));
+        logsBtn.setOnClickListener(v -> showLogs());
         TextView openBtn = new TextView(this);
         openBtn.setText("\uD83D\uDCC1 Open file");
         openBtn.setTextColor(Color.WHITE);
@@ -57,10 +64,52 @@ public class MainActivity extends Activity {
             Gravity.TOP | Gravity.START);
         lp.setMargins(24, 100, 0, 0);
         root.addView(openBtn, lp);
+        FrameLayout.LayoutParams lp2 = new FrameLayout.LayoutParams(
+            ViewGroup.LayoutParams.WRAP_CONTENT,
+            ViewGroup.LayoutParams.WRAP_CONTENT,
+            Gravity.TOP | Gravity.END);
+        lp2.setMargins(0, 100, 24, 0);
+        root.addView(logsBtn, lp2);
         setContentView(root);
 
         startServerService();
         waitForServerAndLoad();
+    }
+
+    private void showLogs() {
+        android.widget.ScrollView scroll = new android.widget.ScrollView(this);
+        TextView tv = new TextView(this);
+        tv.setTextSize(10f);
+        tv.setTypeface(android.graphics.Typeface.MONOSPACE);
+        tv.setTextColor(Color.WHITE);
+        tv.setBackgroundColor(Color.parseColor("#CC000000"));
+        tv.setPadding(16, 16, 16, 16);
+        scroll.addView(tv);
+        final android.app.AlertDialog dlg = new android.app.AlertDialog.Builder(this)
+            .setTitle("mdnote server log")
+            .setView(scroll)
+            .setNeutralButton("Copy", (d, w) -> {
+                android.content.ClipboardManager cm = (android.content.ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+                String s = ServerService.lastLog;
+                if (s == null) s = "";
+                cm.setPrimaryClip(android.content.ClipData.newPlainText("mdnote log", s));
+                android.widget.Toast.makeText(this, "Copied " + s.length() + " chars", android.widget.Toast.LENGTH_SHORT).show();
+            })
+            .setNegativeButton("Close", (d, w) -> d.dismiss())
+            .create();
+        final android.os.Handler h = new android.os.Handler();
+        final Runnable tick = new Runnable() {
+            @Override public void run() {
+                String s = ServerService.lastLog;
+                if (s == null || s.isEmpty()) s = "(waiting for output...)";
+                tv.setText(s);
+                scroll.post(() -> scroll.fullScroll(android.view.View.FOCUS_DOWN));
+                h.postDelayed(this, 500);
+            }
+        };
+        dlg.setOnDismissListener(d -> h.removeCallbacksAndMessages(null));
+        dlg.show();
+        h.post(tick);
     }
 
     private void startServerService() {

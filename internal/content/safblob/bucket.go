@@ -7,6 +7,7 @@ import (
 	"io"
 	"strings"
 
+	"path"
 	"gocloud.dev/blob/driver"
 	"gocloud.dev/gcerrors"
 )
@@ -70,9 +71,10 @@ func (b *bucket) ListPaged(ctx context.Context, opts *driver.ListOptions) (*driv
 	}
 
 	objs := make([]*driver.ListObject, 0, len(entries))
+	prefix := opts.Prefix
 	for _, e := range entries {
 		objs = append(objs, &driver.ListObject{
-			Key:     e.Name,
+			Key:     path.Join(prefix, e.Name),
 			ModTime: e.ModTime,
 			Size:    e.Size,
 			IsDir:   e.IsDir,
