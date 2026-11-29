@@ -1,101 +1,10 @@
-# Binaries
-site-generator
-*.exe
-*.exe~
-*.dll
-*.so
-*.dylib
-
-# Test binary
-*.test
-
-# Output of go coverage
-*.out
-
-# Go workspace
-go.work
-
-# IDE
-.idea/
-.vscode/
-*.swp
-*.swo
-
-# OS
-.DS_Store
-Thumbs.db
-# Dependencies
-node_modules/
 # Build artifacts
-/mdnote
-# Test coverage
-/coverage
-# Add pattern for Templ generated files
-*_templ.go
-# Copy/paste detection report
-/report/jscpd-report.json
-# Sensitive files
-*.db
-# Nix build output
-/result
-
-# >>> buildflow-managed (.gitignore) >>>
-# Auto-managed by buildflow. Edit outside these markers; this block is regenerated on `buildflow --fix`.
-
-## Secrets and environment
-.env
-.env.local
-.env.*.local
-*.pem
-*.key
-
-## Databases
-*.db-shm
-*.db-wal
-
-## Operating systems
-._*
-.Spotlight-V100
-.Trashes
-ehthumbs.db
-
-## Editors and ides
-*~
-
-## Logs and temporaries
-*.log
-*.tmp
-*.temp
-
-## Buildflow artifacts
-audit-log.*
-workflow-audit-log.*
-.buildflow-workflow-baseline.json
-
-## Reports and coverage
-reports/
-
-## Go
-vendor/
-go.work.sum
-
-## Nix
-result-*
-.envrc
-.direnv/
-
-## Javascript and typescript
 dist/
 build/
-*.tsbuildinfo
-.next/
-.nuxt/
-.docusaurus/
-.eslintcache
-.cache/
-.parcel-cache/
-pnpm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-.pnpm-debug.log*
-# <<< buildflow-managed (.gitignore) <<<
+*.apk
+
+# Android jniLibs — генерится `make so` (41 MB), не трекаем
+android/app/src/main/jniLibs/*/*.so
+
+# debug artifacts
+dist/debug/

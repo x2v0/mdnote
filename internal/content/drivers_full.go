@@ -1,3 +1,5 @@
+//go:build full_drivers
+
 package content
 
 import (

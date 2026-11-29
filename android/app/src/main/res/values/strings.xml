@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">mdnote</string>
+    <string name="notification_channel_name">mdnote server</string>
+    <string name="notification_title">mdnote</string>
+    <string name="notification_text">Local server running on port 8333</string>
+</resources>

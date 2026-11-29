@@ -1,0 +1,23 @@
+app:
+  name: "mdnote"
+  package: "x2v0.mdnote"
+  versionCode: 1
+  versionName: "0.1.0"
+
+type: custom
+
+custom:
+  sources:
+    - "android/app/src/main/java"
+  jniLibs:
+    - "android/app/src/main/jniLibs"
+  manifest: "android/app/src/main/AndroidManifest.xml"
+  resources: "android/app/src/main/res"
+  abis:
+    - "arm64-v8a"
+  minApi: 26
+  targetApi: 34
+  javaRelease: "17"
+
+output:
+  path: "build/mdnote.apk"
