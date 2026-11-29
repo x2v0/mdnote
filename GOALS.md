@@ -51,7 +51,8 @@ CGO_ENABLED=0 GOOS=android GOARCH=arm64 \
 - `make apk` → `build/mdnote.apk` (41 MB), `wta` → `aapt2`/`d8`/`apksigner`.
 - Установлен на устройство, WebView поднялся на `127.0.0.1:8333`.
 - Сервер стартует, статические страницы (`/`, `/healthz`, `/readyz`) отвечают 200.
-- **Directory listing** в WebView пуст — контент в `getExternalFilesDir("content")` ещё не залит.
+- **Проверено:** `index.md` через rish → `content/` → browse рендерит markdown (`Home / index`,
+  «Test Content», «1 min read», дата). Browse работает end-to-end.
 
 ## [ ] Вшить `test-content/` в APK (assets)
 
