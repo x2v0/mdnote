@@ -130,3 +130,54 @@ mdnote/
 
 См. `RULES.md`. Python heredoc для правок (**#0**), `cd` первой строкой (**#1**), без regexp (**#2**),
 один шаг — один вывод (**#5**), Termux/`~/` (**#555**).
+
+## [~] Browse external files (SAF) — вне WebView sandbox
+
+**Задача:** браузер в WebView должен показывать `.md` из внешней папки, выбранной
+юзером через `ACTION_OPEN_DOCUMENT_TREE`, а не только из приватной
+`getExternalFilesDir("content")`.
+
+**Выбранный метод:** B1' — кастомный `gocloud.dev/blob` драйвер `safblob`
+поверх Unix-сокета `@mdnote-saf` к Java-пиру (`ContentResolver` → байты).
+Без JNI/C/NDK: `wta` собирает как есть.
+
+**Обоснование:**
+- README: точка расширения — `internal/content/blob.go` + `blob.OpenBucket(ctx, url)`
+  (`blob.go:35`) и драйверы через blank import в `drivers_minimal.go` / `drivers_full.go`.
+  Новый драйвер встаёт туда без правок `BlobRepository`, `container.go`, `config.go`.
+- `-storage-url safblob://app/<percent-encoded-tree-uri>` заменяет `-root content`
+  (внешняя папка — замена, не доп. корень).
+- SAF read-only: `NewTypedWriter` / `Copy` / `Delete` → Unimplemented.
+- Live: polling `ATTR` корня раз в 2s → mtime меняется → `repo.Refresh()`.
+
+**Статус:**
+- [x] Диагностика `gocloud.dev@v0.47.0/blob/driver`: `Bucket`, `Attributes`,
+      `ListOptions`, `ListObject`, `ListPage`, `Reader`, `ReaderAttributes`,
+      `ReaderOptions`, `SignedURLOptions` — поля сверены.
+- [x] `internal/content/safblob/client.go` — RPC-клиент (`LIST`/`ATTR`/`READ`),
+      216 строк. **Известный баг:** двойной `c.mu` в `request` + `list`/`readRange`
+      → возможное перемешивание потока между горутинами. Исправить: `requestLocked`
+      + методы держат лок один раз на весь обмен.
+- [ ] `internal/content/safblob/bucket.go` — `driver.Bucket`. Набросок v1 написан,
+      но **не финальный**. Известные баги: `errUnimplemented = gcerrors.Unimplemented`
+      (код, не `error`) → нужен `gcerr.Newf`; `strings.NewReader(string(data))`
+      не `io.ReadCloser` → `io.NopCloser(bytes.NewReader(data))`; `ListPaged` с `Prefix`
+      клеит префикс неверно → нужен `LIST` по родителю + фильтр + key = Parent/Name.
+- [ ] `internal/content/safblob/register.go` — `blob.DefaultURLMux().RegisterBucket`.
+      **Открыто:** в `gocloud.dev@v0.47.0` интерфейс `Driver` **не в** `blob/driver/*.go`
+      (grep `^type Driver interface` пуст). Найти, где регистрация в v0.47.0
+      (`blob.URLMux` / `blob.Driver` в пакете `blob`), до реализации.
+- [ ] `drivers_minimal.go` и `drivers_full.go`: `+ _ ".../safblob"`.
+- [ ] `ServerService.java`: `LocalServerSocket("@mdnote-saf")` + обработчик
+      `LIST`/`ATTR`/`READ` через `ContentResolver`/`DocumentFile`; запуск с
+      `-storage-url safblob://app/<encoded>` вместо `-root`.
+- [ ] `MainActivity.java`: overlay-FAB «Open folder» поверх WebView +
+      `ACTION_OPEN_DOCUMENT_TREE` + `takePersistableUriPermission(READ)` +
+      `SharedPreferences("saf_tree")` + перезапуск `ServerService`.
+- [ ] Polling live-reload (`ATTR` root раз в 2s → `repo.Refresh()`).
+- [ ] `make apk` + `unzip -l build/mdnote.apk | grep -E 'libmdnote-server'`;
+      установка, выбрать папку, browse end-to-end.
+
+**Открытые вопросы:**
+- Где `driver.Driver` в `gocloud.dev@v0.47.0`? Проверить `blob`-пакет до `register.go`.
+- SAF-write (импорт/редактирование) — отдельная задача в «UX добавления контента».

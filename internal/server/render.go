@@ -30,7 +30,7 @@ func (s *Server) renderDirectory(
 
 	props := templates.LayoutProps{
 		Title:       dir.Title(),
-		Description: "Browse " + dir.Title(),
+		Description: "",
 		Breadcrumbs: crumbs,
 		ActivePath:  dir.Path(),
 		ShowNav:     true,

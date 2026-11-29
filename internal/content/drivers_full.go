@@ -9,4 +9,5 @@ import (
 	_ "gocloud.dev/blob/gcsblob"
 	_ "gocloud.dev/blob/memblob"
 	_ "gocloud.dev/blob/s3blob"
+	_ "github.com/x2v0/mdnote/internal/content/safblob"
 )
