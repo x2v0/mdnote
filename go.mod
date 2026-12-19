@@ -7,18 +7,18 @@ require (
 	github.com/a-h/templ v0.3.1118
 	github.com/alecthomas/chroma/v2 v2.27.0
 	github.com/cockroachdb/errors v1.14.0
-	github.com/larsartmann/go-filewatcher/v2 v2.4.3
-	github.com/larsartmann/go-health v0.10.0
-	github.com/larsartmann/go-health-dashboard v0.13.2
-	github.com/larsartmann/httputil v1.8.0
+	github.com/larsartmann/go-filewatcher/v2 v2.5.0
+	github.com/larsartmann/go-health v0.11.0
+	github.com/larsartmann/go-health-dashboard v0.15.0
+	github.com/larsartmann/httputil v1.9.1
 	github.com/maypok86/otter/v2 v2.4.0
 	github.com/samber/do/v2 v2.1.0
 	github.com/samber/lo v1.53.0
 	github.com/stretchr/testify v1.12.1
-	github.com/yuin/goldmark v1.8.7
+	github.com/yuin/goldmark v1.8.8
 	github.com/yuin/goldmark-highlighting/v2 v2.0.0-20230729083705-37449abec8cc
 	github.com/yuin/goldmark-meta v1.1.0
-	gocloud.dev v0.47.0
+	gocloud.dev v0.50.0
 	golang.org/x/time v0.16.0
 	gopkg.in/yaml.v3 v3.0.1
 	oss.terrastruct.com/d2 v0.7.2
@@ -105,17 +105,17 @@ require (
 	github.com/kr/pretty v0.3.1 // indirect
 	github.com/kr/text v0.2.0 // indirect
 	github.com/larsartmann/go-branded-id v0.7.1 // indirect
-	github.com/larsartmann/go-datastar v0.6.3 // indirect
-	github.com/larsartmann/go-datastar/static v0.6.1 // indirect
+	github.com/larsartmann/go-datastar v0.7.0 // indirect
+	github.com/larsartmann/go-datastar/static v0.8.0 // indirect
 	github.com/larsartmann/go-error-family v0.12.0 // indirect
-	github.com/larsartmann/go-etag/entitytag v0.6.1 // indirect
-	github.com/larsartmann/go-etag/server v0.6.1 // indirect
+	github.com/larsartmann/go-etag/entitytag v0.6.2 // indirect
+	github.com/larsartmann/go-etag/server v0.6.2 // indirect
 	github.com/larsartmann/go-sse v0.7.0 // indirect
-	github.com/larsartmann/templ-components v1.27.0 // indirect
-	github.com/larsartmann/templ-components/datastar v1.27.0 // indirect
-	github.com/larsartmann/templ-components/htmx v1.27.0 // indirect
-	github.com/larsartmann/templ-components/icons v1.27.0 // indirect
-	github.com/larsartmann/templ-components/utils v1.27.0 // indirect
+	github.com/larsartmann/templ-components v1.28.0 // indirect
+	github.com/larsartmann/templ-components/datastar v1.28.0 // indirect
+	github.com/larsartmann/templ-components/htmx v1.28.0 // indirect
+	github.com/larsartmann/templ-components/icons v1.28.0 // indirect
+	github.com/larsartmann/templ-components/utils v1.28.0 // indirect
 	github.com/lucasb-eyer/go-colorful v1.4.1 // indirect
 	github.com/mattn/go-colorable v0.1.16 // indirect
 	github.com/mattn/go-isatty v0.0.24 // indirect
